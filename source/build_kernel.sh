@@ -19,13 +19,13 @@
 #######################################
 # Constants
 #######################################
-SCRIPT_VERSION="1.8"
+SCRIPT_VERSION="1.9"
 
 SOC_FAMILY="stm32mp2"
 SOC_NAME="stm32mp25"
 SOC_VERSIONS=( "stm32mp257f" )
 
-KERNEL_VERSION=6.1
+KERNEL_VERSION=6.6
 KERNEL_ARCH=arm64
 
 if [ -n "${ANDROID_BUILD_TOP+1}" ]; then
@@ -72,6 +72,8 @@ do_onlyvmlinux=0
 do_full=0
 do_gdb=0
 do_kdebug=0
+do_16kpage=0
+
 force_mrproper=0
 force_defaultconfig=0
 
@@ -80,7 +82,10 @@ do_debug=0
 execute_more=1
 
 kernel_src=
+kernel_ext_dt=
+
 modulesinstall_param=
+ext_dt_param=
 
 kernel_defconfig=
 kernel_soc_fragment=
@@ -145,6 +150,7 @@ usage()
   echo "  -i/--install: update prebuilt images"
   echo "  -d/--debug: enable script debug traces"
   echo "  -g/--gdb: generate vmlinux (kernel incl. symbols) and don't strip generated modules (keep symbols)"
+  echo "  --16k: build with 16k page size option"
   echo "  --verbose: enable verbosity"
   echo "Command: only one command at a time supported"
   echo "  dtb: build only device-tree binaries"
@@ -337,6 +343,10 @@ extract_buildconfig()
         l_src=($(echo $l_line | awk '{ print $2 }'))
         kernel_src=($(realpath ${l_src}))
         ;;
+      "EXT_DT" )
+        l_src=($(echo $l_line | awk '{ print $2 }'))
+        kernel_ext_dt=($(realpath ${l_src}))
+        ;;
       "DEFCONFIG" )
         kernel_defconfig=($(echo $l_line | awk '{ print $2 }'))
         ;;
@@ -351,6 +361,9 @@ extract_buildconfig()
         ;;
       "BOARD_FRAGMENT" )
         kernel_board_fragment=($(echo $l_line | awk '{ print $2 }'))
+        ;;
+      "16KPAGE_FRAGMENT" )
+        kernel_16kpage_fragment=($(echo $l_line | awk '{ print $2 }'))
         ;;
       "GPU_NAME" )
         kernel_gpu_name=($(echo $l_line | awk '{ print $2 }'))
@@ -404,12 +417,20 @@ generate_config()
     exit 1
   fi
 
-    # Merge .config and .config.required with fragments and SoC configuration for Android
-    if [[ ${do_kdebug} == 1 ]]; then
+  # Merge .config and .config.required with fragments and SoC configuration for Android
+  if [[ ${do_kdebug} == 1 ]]; then
+    if [[ ${do_16kpage} == 1 ]]; then
+      ${KERNEL_SOURCE_PATH}/kconfig/${KERNEL_MERGE_CONFIG} ${kernel_src} ${KERNEL_OUT} ${KERNEL_ARCH} ${KERNEL_OUT}/.config ${l_config_path}/${kernel_soc_fragment} ${l_config_path}/${kernel_debug_fragment} ${l_config_path}/${kernel_board_fragment} ${l_config_path}/${kernel_16kpage_fragment} > ${KERNEL_OUT}/mergeconfig.log 2>&1
+    else
       ${KERNEL_SOURCE_PATH}/kconfig/${KERNEL_MERGE_CONFIG} ${kernel_src} ${KERNEL_OUT} ${KERNEL_ARCH} ${KERNEL_OUT}/.config ${l_config_path}/${kernel_soc_fragment} ${l_config_path}/${kernel_debug_fragment} ${l_config_path}/${kernel_board_fragment} > ${KERNEL_OUT}/mergeconfig.log 2>&1
+    fi
+  else
+    if [[ ${do_16kpage} == 1 ]]; then
+      ${KERNEL_SOURCE_PATH}/kconfig/${KERNEL_MERGE_CONFIG} ${kernel_src} ${KERNEL_OUT} ${KERNEL_ARCH} ${KERNEL_OUT}/.config ${l_config_path}/${kernel_soc_fragment} ${l_config_path}/${kernel_user_fragment} ${l_config_path}/${kernel_board_fragment}  ${l_config_path}/${kernel_16kpage_fragment} > ${KERNEL_OUT}/mergeconfig.log 2>&1
     else
       ${KERNEL_SOURCE_PATH}/kconfig/${KERNEL_MERGE_CONFIG} ${kernel_src} ${KERNEL_OUT} ${KERNEL_ARCH} ${KERNEL_OUT}/.config ${l_config_path}/${kernel_soc_fragment} ${l_config_path}/${kernel_user_fragment} ${l_config_path}/${kernel_board_fragment} > ${KERNEL_OUT}/mergeconfig.log 2>&1
     fi
+  fi
 
   green "  => mergeconfig logs added in ${KERNEL_OUT}/mergeconfig.log"
 
@@ -529,12 +550,12 @@ generate_kernel()
 
     debug "make -j8 -C ${kernel_src} O=${KERNEL_OUT} ${LLVM_OPTION} ${modulesinstall_param} ARCH=${KERNEL_ARCH} ${force} ${dtc_flags} $1"
     \make -j8 -C ${kernel_src} O=${KERNEL_OUT} ${LLVM_OPTION} ${modulesinstall_param} ARCH=${KERNEL_ARCH} ${force} ${dtc_flags} $1 > ${tmp_out}
-  if [ $? -ne 0 ]; then
+    if [ $? -ne 0 ]; then
       cat ${tmp_out}
-    error "Not possible to generate the kernel image"
-    popd >/dev/null 2>&1
-    exit 1
-  fi
+      error "Not possible to generate the kernel image"
+      popd >/dev/null 2>&1
+      exit 1
+    fi
     \cat ${tmp_out} &>${redirect_out}
     if [[ "$1" == "modules_install" ]]; then
       extract_install_path ${tmp_out}
@@ -692,7 +713,7 @@ while getopts "hvidg-:" option; do
                     ;;
                 verbose)
                     redirect_out="/dev/stdout"
-                        verbose=
+                    verbose=
                     ;;
                 install)
                     if [[ ${do_install} == 0 ]]; then
@@ -701,10 +722,13 @@ while getopts "hvidg-:" option; do
                     do_install=1
                     ;;
                 debug)
-                      do_debug=1
+                    do_debug=1
                     ;;
                 gdb)
                     do_gdb=1
+                    ;;
+                16k)
+                    do_16kpage=1
                     ;;
                 *)
                     usage
@@ -730,7 +754,7 @@ while getopts "hvidg-:" option; do
             do_install=1
             ;;
         d)
-              do_debug=1
+            do_debug=1
             ;;
         g)
             do_gdb=1
@@ -923,7 +947,7 @@ do_execute || {
     generate_kernel modules
 
     state "Sign modules for ${SOC_FAMILY}"
-      generate_kernel modules_install
+    generate_kernel modules_install
 
     # need to execute external modules also (keep execute_more enabled)
 
@@ -994,7 +1018,7 @@ if [[ ${do_install} == 1 ]]; then
             \mkdir -p ${KERNEL_PREBUILT_PATH}/dts/${soc_version}-${board_flavour}
           fi
           \rm -f ${KERNEL_PREBUILT_PATH}/dts/${soc_version}-${board_flavour}/*
-          \find ${KERNEL_OUT}/ -name "${soc_version}-${board_flavour}-overlay.dtbo" -print0 | xargs -0 -I {} cp {} ${KERNEL_PREBUILT_PATH}/dts/${soc_version}-${board_flavour}
+          \find ${KERNEL_OUT}/ -name "${soc_version}-${board_flavour}-cm33tdcid-ostl-emmc-overlay.dtb" -print0 | xargs -0 -I {} cp {} ${KERNEL_PREBUILT_PATH}/dts/${soc_version}-${board_flavour}
         done
       done
     fi
@@ -1009,7 +1033,7 @@ if [[ ${do_install} == 1 ]]; then
           \find ${modules_install_path}/ -name "modules.builtin.modinfo" -print0 | xargs -0 -I {} cp {} ${KERNEL_PREBUILT_PATH}/modules/
         else
           error "Missing installation directory for modules, enable verbose for more information"
-      fi
+        fi
     fi
 
     if [[ ${do_onlydtb} == 0 ]] && [[ ${do_onlymodules} == 0 ]]; then

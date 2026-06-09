@@ -1,0 +1,25 @@
+From 827555e133c49939351ed903997f4df9eba5e397 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Tue, 20 Jan 2026 08:55:35 +0100
+Subject: [PATCH 12/13] drivers: arm_scmi: increase M33 mailbox timeout
+
+---
+ drivers/firmware/arm_scmi/mailbox.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/arm_scmi/mailbox.c b/drivers/firmware/arm_scmi/mailbox.c
+index 49ff4f07b4c2..3157b7bcaf91 100644
+--- a/drivers/firmware/arm_scmi/mailbox.c
++++ b/drivers/firmware/arm_scmi/mailbox.c
+@@ -384,7 +384,7 @@ static const struct scmi_transport_ops scmi_mailbox_ops = {
+ 
+ const struct scmi_desc scmi_mailbox_desc = {
+ 	.ops = &scmi_mailbox_ops,
+-	.max_rx_timeout_ms = 100, /* We may increase this if required */
++	.max_rx_timeout_ms = 500, /* We may increase this if required */
+ 	.max_msg = 20, /* Limited by MBOX_TX_QUEUE_LEN */
+ 	.max_msg_size = 128,
+ };
+-- 
+2.34.1
+

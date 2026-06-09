@@ -1,0 +1,28 @@
+From e09e57f72d4e33667ccb88c4f284d90f0aa6da7e Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Tue, 20 Jan 2026 08:48:06 +0100
+Subject: [PATCH 06/13] arm64: configs: disable
+ CONFIG_DEBUG_INFO_COMPRESSED_ZSTD
+
+Compressed mechanism not working up to now
+
+Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+---
+ arch/arm64/configs/gki_defconfig | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
+index 7a59cd115350..fa998157a1e0 100644
+--- a/arch/arm64/configs/gki_defconfig
++++ b/arch/arm64/configs/gki_defconfig
+@@ -757,7 +757,6 @@ CONFIG_PRINTK_CALLER=y
+ CONFIG_STACKTRACE_BUILD_ID=y
+ CONFIG_DYNAMIC_DEBUG_CORE=y
+ CONFIG_DEBUG_INFO_DWARF5=y
+-CONFIG_DEBUG_INFO_COMPRESSED_ZSTD=y
+ CONFIG_DEBUG_INFO_BTF=y
+ CONFIG_MODULE_ALLOW_BTF_MISMATCH=y
+ CONFIG_HEADERS_INSTALL=y
+-- 
+2.34.1
+

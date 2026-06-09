@@ -1,0 +1,37 @@
+From acc78ec5264a5bc17fa7cba9ab019384cbf4c855 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Tue, 20 Jan 2026 08:39:13 +0100
+Subject: [PATCH 02/13] ANDROID: binder: failed_at available only in case of
+ failure
+
+Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+---
+ drivers/android/binder.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/android/binder.c b/drivers/android/binder.c
+index e18167f619e4..8fca1153f1c7 100644
+--- a/drivers/android/binder.c
++++ b/drivers/android/binder.c
+@@ -2210,11 +2210,18 @@ static void binder_transaction_buffer_release(struct binder_proc *proc,
+ 	int debug_id = buffer->debug_id;
+ 	binder_size_t off_start_offset, buffer_offset;
+ 
++	if (is_failure) {
+ 	binder_debug(BINDER_DEBUG_TRANSACTION,
+ 		     "%d buffer release %d, size %zd-%zd, failed at %llx\n",
+ 		     proc->pid, buffer->debug_id,
+ 		     buffer->data_size, buffer->offsets_size,
+ 		     (unsigned long long)off_end_offset);
++	} else {
++		binder_debug(BINDER_DEBUG_TRANSACTION,
++				"%d buffer release %d, size %zd-%zd\n",
++				proc->pid, buffer->debug_id,
++				buffer->data_size, buffer->offsets_size);
++	}
+ 
+ 	if (buffer->target_node)
+ 		binder_dec_node(buffer->target_node, 1, 0);
+-- 
+2.34.1
+
