@@ -1,7 +1,7 @@
-From e0d364e8902e23650d8392e498de58d43bbe1d94 Mon Sep 17 00:00:00 2001
+From 4419de3ff96527f7d4bc79d28b4cebd4b65ffc19 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:48:41 +0100
-Subject: [PATCH 07/13] kernel: module: remove the symbol protection mechanism
+Subject: [PATCH 07/20] kernel: module: remove the symbol protection mechanism
 
 The GKI is not yet integrated, remove the symbol protection mechanism.
 
@@ -11,7 +11,7 @@ Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
  1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/module/main.c b/kernel/module/main.c
-index a1f9ba300bd8..92f4ba86ee76 100644
+index a1f9ba300bd82..92f4ba86ee766 100644
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
 @@ -1118,8 +1118,11 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,

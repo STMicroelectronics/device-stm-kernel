@@ -178,6 +178,7 @@ kernel/drivers/hid/hid-uclogic-test.ko
 kernel/drivers/mailbox/stm32-ipcc.ko
 kernel/drivers/remoteproc/stm32_rproc.ko
 kernel/drivers/remoteproc/stm32_m0_rproc.ko
+kernel/drivers/rpmsg/rpmsg_ctrl.ko
 kernel/drivers/rpmsg/rpmsg_ns.ko
 kernel/drivers/rpmsg/virtio_rpmsg_bus.ko
 kernel/drivers/memory/stm32-fmc2-ebi.ko
@@ -250,7 +251,6 @@ kernel/net/core/failover.ko
 kernel/net/8021q/8021q.ko
 kernel/net/wireless/cfg80211.ko
 kernel/net/vmw_vsock/vmw_vsock_virtio_transport.ko
-kernel/net/tls/tls.ko
 kernel/net/can/can.ko
 kernel/net/can/can-raw.ko
 kernel/net/can/can-bcm.ko

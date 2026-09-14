@@ -1,7 +1,7 @@
-From acc78ec5264a5bc17fa7cba9ab019384cbf4c855 Mon Sep 17 00:00:00 2001
+From 3338bf14ee0b91f3e35c2b2f3be7b80246cf3c2c Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:39:13 +0100
-Subject: [PATCH 02/13] ANDROID: binder: failed_at available only in case of
+Subject: [PATCH 02/20] ANDROID: binder: failed_at available only in case of
  failure
 
 Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
@@ -10,7 +10,7 @@ Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
-index e18167f619e4..8fca1153f1c7 100644
+index 8010e4d09b5f2..5f2650ef911e1 100644
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
 @@ -2210,11 +2210,18 @@ static void binder_transaction_buffer_release(struct binder_proc *proc,

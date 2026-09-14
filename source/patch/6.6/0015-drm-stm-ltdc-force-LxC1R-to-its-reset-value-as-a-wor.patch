@@ -1,0 +1,59 @@
+From abec88ff5696b97b9af2b12d208682d114613258 Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Fri, 24 Jul 2026 14:12:02 +0200
+Subject: [PATCH 15/20] drm:stm:ltdc: force LxC1R to its reset value as a
+ workaround
+
+On STM32MP25, the per-layer configuration register LxC1R (LTDC_L1C1R + layer
+offset) advertises the read-only YCbCr input abilities (YUV422 interleaved,
+YUV420 semi-planar/full-planar) and the scaling ability of each layer.
+
+When no local panel is connected and the display is driven only through the HDMI
+output (adv7535), the LTDC has not been enabled by the bootloader, and reading
+LxC1R at probe time returns 0x0 instead of its reset value. As a result the
+driver wrongly concludes that the layers support neither YCbCr input formats
+nor scaling: YUV overlays are rejected and every layer is flagged
+as non-scalable, forcing GPU composition.
+
+As a temporary workaround, force LxC1R to its reset value 0x80000007
+(YIA | YSPA | YFPA | SCA) after the read, in both ltdc_plane_create()
+and ltdc_get_caps(), so the correct per-layer capabilities are exposed
+regardless of the boot display configuration.
+---
+ drivers/gpu/drm/stm/ltdc.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
+index 0819c35eccf2f..968e5fb0c5fad 100644
+--- a/drivers/gpu/drm/stm/ltdc.c
++++ b/drivers/gpu/drm/stm/ltdc.c
+@@ -2212,6 +2212,13 @@ static struct drm_plane *ltdc_plane_create(struct drm_device *ddev,
+ 	/* Add YCbCr supported pixel formats */
+ 	if (ldev->caps.ycbcr_input) {
+ 		regmap_read(ldev->regmap, LTDC_L1C1R + lofs, &val);
++		/* WORKAROUND: force LTDC_L1C1R to its reset value 0x80000007
++		 * (read-only)
++		 */
++		val = 0x80000007;
++		DRM_INFO("Force LTDC_LxC1R 0x%x to its reset value 0x%x\n",
++			LTDC_L1C1R + lofs, val);
++
+ 		if (val & LXCR_C1R_YIA) {
+ 			memcpy(&formats[nb_fmt], ltdc_drm_fmt_ycbcr_cp,
+ 			       ARRAY_SIZE(ltdc_drm_fmt_ycbcr_cp) * sizeof(*formats));
+@@ -2609,6 +2616,12 @@ static int ltdc_get_caps(struct drm_device *ddev)
+ 		for (int i = 0; i < ldev->caps.nb_layers; i++) {
+ 			/* read 1st register of layer's configuration */
+ 			regmap_read(ldev->regmap, LTDC_L1C1R + i * LAY_OFS, &lxc1r);
++			/* WORKAROUND: force LTDC_L1C1R to its reset value 0x80000007
++			* (read-only)
++			*/
++			lxc1r = 0x80000007;
++			DRM_INFO("Force LTDC_LxC1R 0x%x to its reset value 0x%x\n",
++				LTDC_L1C1R + i * LAY_OFS, lxc1r);
+ 
+ 			if (lxc1r & LXCR_C1R_SCA)
+ 				ldev->caps.plane_scaling[i] = true;
+-- 
+2.34.1
+

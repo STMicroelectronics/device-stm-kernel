@@ -1,0 +1,79 @@
+From f4e3fc0e7e4d225939f3c2246dd0398a71b7c375 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Mon, 7 Sep 2026 09:40:09 +0200
+Subject: [PATCH 20/20] kernel: add gpu_work_period tracepoint
+
+Add tracepoint expected by gpuservice defined in AOSP frameworks/native/services/gpuservice/gpuwork/
+
+Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+---
+ include/trace/events/power.h | 35 +++++++++++++++++++++++++++++++++++
+ kernel/trace/power-traces.c  |  9 +++++++++
+ 2 files changed, 44 insertions(+)
+
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 77f14f7a11d48..28ff5557996ec 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -547,6 +547,41 @@ TRACE_EVENT(guest_halt_poll_ns,
+ 		__entry->old)
+ );
+ 
++/*
++ * The gpu_work_period event reports a per-UID GPU activity period.
++ * Field order and types must stay in sync with Android gpuservice expectations.
++ */
++TRACE_EVENT(gpu_work_period,
++
++	TP_PROTO(u32 gpu_id, u32 uid, u64 start_time_ns, u64 end_time_ns,
++		 u64 total_active_duration_ns),
++
++	TP_ARGS(gpu_id, uid, start_time_ns, end_time_ns, total_active_duration_ns),
++
++	TP_STRUCT__entry(
++		__field(u32, gpu_id)
++		__field(u32, uid)
++		__field(u64, start_time_ns)
++		__field(u64, end_time_ns)
++		__field(u64, total_active_duration_ns)
++	),
++
++	TP_fast_assign(
++		__entry->gpu_id = gpu_id;
++		__entry->uid = uid;
++		__entry->start_time_ns = start_time_ns;
++		__entry->end_time_ns = end_time_ns;
++		__entry->total_active_duration_ns = total_active_duration_ns;
++	),
++
++	TP_printk("gpu_id=%u uid=%u start=%llu end=%llu total_active=%llu",
++		__entry->gpu_id,
++		__entry->uid,
++		(unsigned long long)__entry->start_time_ns,
++		(unsigned long long)__entry->end_time_ns,
++		(unsigned long long)__entry->total_active_duration_ns)
++);
++
+ #define trace_guest_halt_poll_ns_grow(new, old) \
+ 	trace_guest_halt_poll_ns(true, new, old)
+ #define trace_guest_halt_poll_ns_shrink(new, old) \
+diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
+index 3ca551c11ae15..87f843431757e 100644
+--- a/kernel/trace/power-traces.c
++++ b/kernel/trace/power-traces.c
+@@ -21,3 +21,12 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(powernv_throttle);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(device_pm_callback_start);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(device_pm_callback_end);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(clock_set_rate);
++EXPORT_TRACEPOINT_SYMBOL_GPL(gpu_work_period);
++
++void trace_android_gpu_work_period(u32 gpu_id, u32 uid, u64 start_time_ns,
++				   u64 end_time_ns, u64 total_active_duration_ns)
++{
++	trace_gpu_work_period(gpu_id, uid, start_time_ns, end_time_ns,
++			      total_active_duration_ns);
++}
++EXPORT_SYMBOL_GPL(trace_android_gpu_work_period);
+-- 
+2.34.1
+

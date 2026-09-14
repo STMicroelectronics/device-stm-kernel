@@ -1,7 +1,7 @@
-From 6b5bf5ec4db44c5edcab24bce079d03d4a82139c Mon Sep 17 00:00:00 2001
+From d714728907fd36f428c5885154339e3936a6aafa Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:43:27 +0100
-Subject: [PATCH 04/13] drm: create a new expected_present_time crtc property
+Subject: [PATCH 04/20] drm: create a new expected_present_time crtc property
 
 This commit adds to the drm core driver a generic helper to register the property.
 Its content is decoded by the core and provided in the crtc's associated state structure.
@@ -17,7 +17,7 @@ see also: Documentation/gpu/drm-kms.rst#462
  4 files changed, 58 insertions(+)
 
 diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
-index bd327b077636..a0edff9ae03b 100644
+index bd327b0776362..a0edff9ae03b7 100644
 --- a/drivers/gpu/drm/drm_atomic_uapi.c
 +++ b/drivers/gpu/drm/drm_atomic_uapi.c
 @@ -459,6 +459,8 @@ static int drm_atomic_crtc_set_property(struct drm_crtc *crtc,
@@ -39,7 +39,7 @@ index bd327b077636..a0edff9ae03b 100644
  		return crtc->funcs->atomic_get_property(crtc, state, property, val);
  	else {
 diff --git a/drivers/gpu/drm/drm_crtc.c b/drivers/gpu/drm/drm_crtc.c
-index 65f9f66933bb..cf14f87d0a7b 100644
+index 65f9f66933bba..cf14f87d0a7b4 100644
 --- a/drivers/gpu/drm/drm_crtc.c
 +++ b/drivers/gpu/drm/drm_crtc.c
 @@ -956,3 +956,20 @@ int drm_crtc_create_scaling_filter_property(struct drm_crtc *crtc,
@@ -64,10 +64,10 @@ index 65f9f66933bb..cf14f87d0a7b 100644
 +}
 +EXPORT_SYMBOL(drm_crtc_create_expected_present_time_property);
 diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
-index 6ea30597d23f..c0011b307e9e 100644
+index 3845c19461b53..f4d9fb61b8842 100644
 --- a/drivers/gpu/drm/stm/ltdc.c
 +++ b/drivers/gpu/drm/stm/ltdc.c
-@@ -1090,15 +1090,45 @@ static void ltdc_crtc_atomic_disable(struct drm_crtc *crtc,
+@@ -1344,15 +1344,45 @@ static void ltdc_crtc_atomic_disable(struct drm_crtc *crtc,
  	}
  }
  
@@ -113,7 +113,7 @@ index 6ea30597d23f..c0011b307e9e 100644
  	/* Commit shadow registers = update planes at next vblank */
  	if (!ldev->caps.plane_reg_shadow)
  		regmap_set_bits(ldev->regmap, LTDC_SRCR, SRCR_VBR);
-@@ -2060,6 +2090,8 @@ static int ltdc_crtc_init(struct drm_device *ddev, struct drm_crtc *crtc)
+@@ -2314,6 +2344,8 @@ static int ltdc_crtc_init(struct drm_device *ddev, struct drm_crtc *crtc)
  							   DRM_MODE_REFLECT_Y);
  	}
  
@@ -123,7 +123,7 @@ index 6ea30597d23f..c0011b307e9e 100644
  }
  
 diff --git a/include/drm/drm_crtc.h b/include/drm/drm_crtc.h
-index 8b48a1974da3..46cb71dee990 100644
+index 8b48a1974da31..46cb71dee9902 100644
 --- a/include/drm/drm_crtc.h
 +++ b/include/drm/drm_crtc.h
 @@ -206,6 +206,8 @@ struct drm_crtc_state {

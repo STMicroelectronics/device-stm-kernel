@@ -1,24 +1,25 @@
-From 164de5cb1ba470ce4f7cdf9023c495a9bccb0ebf Mon Sep 17 00:00:00 2001
+From f84bfedd0884427540ac9f934ce5b45afcc8ffa3 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:56:48 +0100
-Subject: [PATCH 13/13] drivers: clk: clock rate fix for HDMI
+Subject: [PATCH 13/20] drivers: clk: clock rate fix for HDMI
 
 ---
- drivers/clk/clk-scmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/clk-scmi.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/clk/clk-scmi.c b/drivers/clk/clk-scmi.c
-index f043ebc31325..fb9bc9b9bfee 100644
+index d5b014465ed7d..fb9bc9b9bfee6 100644
 --- a/drivers/clk/clk-scmi.c
 +++ b/drivers/clk/clk-scmi.c
-@@ -166,6 +166,7 @@ static u8 scmi_clk_get_parent(struct clk_hw *hw)
+@@ -166,6 +166,8 @@ static u8 scmi_clk_get_parent(struct clk_hw *hw)
  
  static int scmi_clk_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
  {
 +	req->rate = scmi_clk_round_rate(hw, req->rate, &req->best_parent_rate);
- 
++
  	/*
  	 * Suppose all the requested rates are supported, and let firmware
+ 	 * to handle the left work.
 -- 
 2.34.1
 

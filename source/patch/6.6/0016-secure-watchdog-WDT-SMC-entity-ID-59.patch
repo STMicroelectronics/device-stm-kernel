@@ -1,0 +1,25 @@
+From 864d89e6ef3395cfd70aa3da8fcf5487a2e1fa6c Mon Sep 17 00:00:00 2001
+From: Yves COPPEAUX <yves.coppeaux@st.com>
+Date: Thu, 23 Jul 2026 14:29:05 +0200
+Subject: [PATCH 16/20] secure watchdog : WDT SMC entity ID (59)
+
+---
+ arch/arm64/boot/dts/st/stm32mp251.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+index f4dea0662a617..f8c7e2948c09c 100644
+--- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+@@ -80,7 +80,7 @@ arm-pmu {
+ 
+ 	arm_wdt: watchdog {
+ 		compatible = "arm,smc-wdt";
+-		arm,smc-id = <0xbc000000>;
++		arm,smc-id = <0xbb000000>;
+ 		status = "disabled";
+ 	};
+ 
+-- 
+2.34.1
+

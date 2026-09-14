@@ -1,0 +1,94 @@
+From 66b9e2c9c60599e8d842afa097ebc180ede6eda3 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Tue, 11 Aug 2026 18:37:24 +0200
+Subject: [PATCH 17/20] firmware: arm_scmi: defer RX handling to a work item
+
+see details in OSTLK-5988 JIRA ticket
+---
+ drivers/firmware/arm_scmi/mailbox.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/arm_scmi/mailbox.c b/drivers/firmware/arm_scmi/mailbox.c
+index 58c817bd22e9d..6c2fee2736c70 100644
+--- a/drivers/firmware/arm_scmi/mailbox.c
++++ b/drivers/firmware/arm_scmi/mailbox.c
+@@ -12,6 +12,7 @@
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/slab.h>
++#include <linux/workqueue.h>
+ 
+ #include "common.h"
+ 
+@@ -25,6 +26,8 @@
+  * @cinfo: SCMI channel info
+  * @shmem: Transmit/Receive shared memory area
+  * @chan_lock: Lock that prevents multiple xfers from being queued
++ * @rx_work: Work used to defer RX message handling out of the mailbox
++ *     controller IRQ-thread context (see rx_callback())
+  */
+ struct scmi_mailbox {
+ 	struct mbox_client cl;
+@@ -34,9 +37,11 @@ struct scmi_mailbox {
+ 	struct scmi_chan_info *cinfo;
+ 	struct scmi_shared_mem __iomem *shmem;
+ 	struct mutex chan_lock;
++	struct work_struct rx_work;
+ };
+ 
+ #define client_to_scmi_mailbox(c) container_of(c, struct scmi_mailbox, cl)
++#define work_to_scmi_mailbox(w) container_of(w, struct scmi_mailbox, rx_work)
+ 
+ static void tx_prepare(struct mbox_client *cl, void *m)
+ {
+@@ -45,6 +50,13 @@ static void tx_prepare(struct mbox_client *cl, void *m)
+ 	shmem_tx_prepare(smbox->shmem, m, smbox->cinfo);
+ }
+ 
++static void rx_work_fn(struct work_struct *work)
++{
++	struct scmi_mailbox *smbox = work_to_scmi_mailbox(work);
++
++	scmi_rx_callback(smbox->cinfo, shmem_read_header(smbox->shmem), NULL);
++}
++
+ static void rx_callback(struct mbox_client *cl, void *m)
+ {
+ 	struct scmi_mailbox *smbox = client_to_scmi_mailbox(cl);
+@@ -66,7 +78,15 @@ static void rx_callback(struct mbox_client *cl, void *m)
+ 		return;
+ 	}
+ 
+-	scmi_rx_callback(smbox->cinfo, shmem_read_header(smbox->shmem), NULL);
++	/*
++	 * Defer the handling (which calls complete()) out of the controller
++	 * IRQ-thread context: some controllers ack the RX channel to the
++	 * remote only after this callback returns, so waking the requester
++	 * inline would let it send the next request before the remote's TX
++	 * channel is freed. The message stays in shmem until handled.
++	 */
++	queue_work(system_highpri_wq, &smbox->rx_work);
++
+ }
+ 
+ static bool mailbox_chan_available(struct device_node *of_node, int idx)
+@@ -224,6 +244,8 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+ 	cl->tx_block = false;
+ 	cl->knows_txdone = tx;
+ 
++	INIT_WORK(&smbox->rx_work, rx_work_fn);
++
+ 	smbox->chan = mbox_request_channel(cl, tx ? 0 : p2a_chan);
+ 	if (IS_ERR(smbox->chan)) {
+ 		ret = PTR_ERR(smbox->chan);
+@@ -268,6 +290,7 @@ static int mailbox_chan_free(int id, void *p, void *data)
+ 	struct scmi_mailbox *smbox = cinfo->transport_info;
+ 
+ 	if (smbox && !IS_ERR(smbox->chan)) {
++		cancel_work_sync(&smbox->rx_work);
+ 		mbox_free_channel(smbox->chan);
+ 		mbox_free_channel(smbox->chan_receiver);
+ 		mbox_free_channel(smbox->chan_platform_receiver);
+-- 
+2.34.1
+

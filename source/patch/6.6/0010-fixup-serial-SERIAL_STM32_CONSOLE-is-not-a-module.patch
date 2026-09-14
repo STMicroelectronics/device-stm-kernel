@@ -1,7 +1,7 @@
-From 5750696d3eaa9762e377de510c0d36cd024b4dab Mon Sep 17 00:00:00 2001
+From 27335a0508046208619c90a6ed7a686849af7231 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:53:19 +0100
-Subject: [PATCH 10/13] fixup! serial: SERIAL_STM32_CONSOLE is not a module
+Subject: [PATCH 10/20] fixup! serial: SERIAL_STM32_CONSOLE is not a module
 
 Set SERIAL_STM32_CONSOLE as an option (bool) of the SERIAL_STM32 module.
 
@@ -11,7 +11,7 @@ Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
-index 4d509813997b..d9b165140152 100644
+index b646582cd6a2e..16c169e5c76d3 100644
 --- a/drivers/tty/serial/Kconfig
 +++ b/drivers/tty/serial/Kconfig
 @@ -1403,7 +1403,7 @@ config SERIAL_STM32

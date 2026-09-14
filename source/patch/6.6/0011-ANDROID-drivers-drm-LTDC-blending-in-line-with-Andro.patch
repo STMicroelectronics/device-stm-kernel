@@ -1,7 +1,7 @@
-From f2a54cbef129f49c1688e8c174108aaeb8a1d115 Mon Sep 17 00:00:00 2001
+From 471c38101b8f67d45fe71466ed0fa43ade35cb4d Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:54:43 +0100
-Subject: [PATCH 11/13] ANDROID: drivers: drm: LTDC blending in line with
+Subject: [PATCH 11/20] ANDROID: drivers: drm: LTDC blending in line with
  Android blending method
 
 ---
@@ -9,10 +9,10 @@ Subject: [PATCH 11/13] ANDROID: drivers: drm: LTDC blending in line with
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
-index c0011b307e9e..391cc577c106 100644
+index f4d9fb61b8842..0819c35eccf2f 100644
 --- a/drivers/gpu/drm/stm/ltdc.c
 +++ b/drivers/gpu/drm/stm/ltdc.c
-@@ -1599,7 +1599,8 @@ static void ltdc_plane_update(struct drm_plane *plane, struct drm_atomic_state *
+@@ -1853,7 +1853,8 @@ static void ltdc_plane_update(struct drm_plane *plane, struct drm_atomic_state *
  	regmap_write(ldev->regmap, LTDC_L1DCCR + lofs, DCCR_DCBLACK);
  
  	/* Specifies the blending factors */

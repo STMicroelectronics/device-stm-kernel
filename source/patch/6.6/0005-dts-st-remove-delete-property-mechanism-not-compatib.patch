@@ -1,7 +1,7 @@
-From 01084b6cf1265d28927d07e941c1cc1e9d0d84cf Mon Sep 17 00:00:00 2001
+From 2d6165af5a82066a2d5b2c5d28da638e455c4c75 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:46:37 +0100
-Subject: [PATCH 05/13] dts: st: remove delete property mechanism not
+Subject: [PATCH 05/20] dts: st: remove delete property mechanism not
  compatible with overlay
 
 Put in comment what can be deleted in dtsi (mainly dma)
@@ -10,17 +10,17 @@ Remove delete-property
 
 Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 ---
- arch/arm64/boot/dts/st/stm32mp251.dtsi     | 367 ++++++++++++---------
+ arch/arm64/boot/dts/st/stm32mp251.dtsi     | 372 ++++++++++++---------
  arch/arm64/boot/dts/st/stm32mp253.dtsi     |   7 +-
  arch/arm64/boot/dts/st/stm32mp255.dtsi     |   7 +-
- arch/arm64/boot/dts/st/stm32mp257f-dk.dts  |  53 ++-
- arch/arm64/boot/dts/st/stm32mp257f-ev1.dts |  59 +++-
+ arch/arm64/boot/dts/st/stm32mp257f-dk.dts  |  55 ++-
+ arch/arm64/boot/dts/st/stm32mp257f-ev1.dts |  61 +++-
  arch/arm64/boot/dts/st/stm32mp25xc.dtsi    |  14 +-
  arch/arm64/boot/dts/st/stm32mp25xf.dtsi    |  14 +-
- 7 files changed, 334 insertions(+), 187 deletions(-)
+ 7 files changed, 341 insertions(+), 189 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-index f075d48d2faf..0f40b0d73bd8 100644
+index 27875de53c1f0..7b4e1455c4d20 100644
 --- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
 @@ -23,8 +23,11 @@ cpu0: cpu@0 {
@@ -104,12 +104,12 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				clocks = <&rcc CK_BUS_SPI2>, <&rcc CK_KER_SPI2>;
  				clock-names = "pclk", "i2sclk";
  				resets = <&rcc SPI2_R>;
--				dmas = <&hpdma 51 0x43 0x12>,
--					<&hpdma 52 0x43 0x21>;
+-				dmas = <&hpdma 51 0x43 0x40012>,
+-					<&hpdma 52 0x43 0x40021>;
 -				dma-names = "rx", "tx";
 +				// add following dma configuration in overlay if dma enabled
-+				// dmas = <&hpdma 51 0x43 0x12>,
-+				//        <&hpdma 52 0x43 0x21>;
++				// dmas = <&hpdma 51 0x43 0x40012>,
++				//        <&hpdma 52 0x43 0x40021>;
 +				// dma-names = "rx", "tx";
  				access-controllers = <&rifsc 23>;
  				power-domains = <&d1_pd>;
@@ -132,12 +132,12 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				clocks = <&rcc CK_BUS_SPI3>, <&rcc CK_KER_SPI3>;
  				clock-names = "pclk", "i2sclk";
  				resets = <&rcc SPI3_R>;
--				dmas = <&hpdma 53 0x43 0x12>,
--					<&hpdma 54 0x43 0x21>;
+-				dmas = <&hpdma 53 0x43 0x40012>,
+-					<&hpdma 54 0x43 0x40021>;
 -				dma-names = "rx", "tx";
 +				// add following dma configuration in overlay if dma enabled
-+				// dmas = <&hpdma 53 0x43 0x12>,
-+				//        <&hpdma 54 0x43 0x21>;
++				// dmas = <&hpdma 53 0x43 0x40012>,
++				//        <&hpdma 54 0x43 0x40021>;
 +				// dma-names = "rx", "tx";
  				access-controllers = <&rifsc 24>;
  				power-domains = <&d1_pd>;
@@ -160,12 +160,12 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				clocks = <&rcc CK_KER_SPDIFRX>;
  				clock-names = "kclk";
  				interrupts = <GIC_SPI 170 IRQ_TYPE_LEVEL_HIGH>;
--				dmas = <&hpdma 71 0x43 0x212>,
--					<&hpdma 72 0x43 0x212>;
+-				dmas = <&hpdma 71 0x43 0x40212>,
+-					<&hpdma 72 0x43 0x40212>;
 -				dma-names = "rx", "rx-ctrl";
 +				// add following dma configuration in overlay if dma enabled
-+				// dmas = <&hpdma 71 0x43 0x212>,
-+				//        <&hpdma 72 0x43 0x212>;
++				// dmas = <&hpdma 71 0x43 0x40212>,
++				//        <&hpdma 72 0x43 0x40212>;
 +				// dma-names = "rx", "rx-ctrl";
  				access-controllers = <&rifsc 30>;
  				status = "disabled";
@@ -342,12 +342,12 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				clocks = <&rcc CK_BUS_SPI1>, <&rcc CK_KER_SPI1>;
  				clock-names = "pclk", "i2sclk";
  				resets = <&rcc SPI1_R>;
--				dmas = <&hpdma 49 0x43 0x12>,
--					<&hpdma 50 0x43 0x21>;
+-				dmas = <&hpdma 49 0x43 0x40012>,
+-					<&hpdma 50 0x43 0x40021>;
 -				dma-names = "rx", "tx";
 +				// add following dma configuration in overlay if dma enabled
-+				// dmas = <&hpdma 49 0x43 0x12>,
-+				//        <&hpdma 50 0x43 0x21>;
++				// dmas = <&hpdma 49 0x43 0x40012>,
++				//        <&hpdma 50 0x43 0x40021>;
 +				// dma-names = "rx", "tx";
  				access-controllers = <&rifsc 22>;
  				power-domains = <&d1_pd>;
@@ -398,10 +398,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI1>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 73 0x43 0x21>;
+-					dmas = <&hpdma 73 0x43 0x40021>;
 -					dma-names = "tx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 73 0x43 0x21>;
++					// dmas = <&hpdma 73 0x43 0x40021>;
 +					// dma-names = "tx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -410,10 +410,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI1>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 74 0x43 0x12>;
+-					dmas = <&hpdma 74 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 74 0x43 0x12>;
++					// dmas = <&hpdma 74 0x43 0x40012>;
 +					// dma-names = "rx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -422,10 +422,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI2>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 75 0x43 0x21>;
+-					dmas = <&hpdma 75 0x43 0x40021>;
 -					dma-names = "tx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 75 0x43 0x21>;
++					// dmas = <&hpdma 75 0x43 0x40021>;
 +					// dma-names = "tx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -434,10 +434,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI2>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 76 0x43 0x12>;
+-					dmas = <&hpdma 76 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 76 0x43 0x12>;
++					// dmas = <&hpdma 76 0x43 0x40012>;
 +					// dma-names = "rx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -446,22 +446,22 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI3>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 77 0x43 0x21>;
+-					dmas = <&hpdma 77 0x43 0x40021>;
 -					dma-names = "tx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 77 0x43 0x21>;
++					// dmas = <&hpdma 77 0x43 0x40021>;
 +					// dma-names = "tx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
  				};
-@@ -1487,8 +1521,9 @@ sai3b: audio-controller@502b0024 {
+@@ -1487,8 +1521,9 @@ sai3b: audio-controller@402b0024 {
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI3>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 78 0x43 0x12>;
+-					dmas = <&hpdma 78 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 78 0x43 0x12>;
++					// dmas = dmas = <&hpdma 78 0x43 0x40012>;
 +					// dma-names = "rx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -498,10 +498,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI4>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 79 0x63 0x21>;
+-					dmas = <&hpdma 79 0x63 0x40021>;
 -					dma-names = "tx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 79 0x63 0x21>;
++					// dmas = <&hpdma 79 0x63 0x40021>;
 +					// dma-names = "tx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -510,10 +510,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					#sound-dai-cells = <0>;
  					clocks = <&rcc CK_KER_SAI4>;
  					clock-names = "sai_ck";
--					dmas = <&hpdma 80 0x43 0x12>;
+-					dmas = <&hpdma 80 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 80 0x43 0x12>;
++					// dmas = <&hpdma 80 0x43 0x40012>;
 +					// dma-names = "rx";
  					power-domains = <&d1_pd>;
  					status = "disabled";
@@ -614,10 +614,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x84 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 63 0x63 0x12>;
+-					dmas = <&hpdma 63 0x63 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 63 0x63 0x12>;
++					// dmas = <&hpdma 63 0x63 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -626,10 +626,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x104 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 64 0x63 0x12>;
+-					dmas = <&hpdma 64 0x63 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 64 0x63 0x12>;
++					// dmas = <&hpdma 64 0x63 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -638,10 +638,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x184 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 65 0x63 0x12>;
+-					dmas = <&hpdma 65 0x63 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 65 0x63 0x12>;
++					// dmas = <&hpdma 65 0x63 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -650,10 +650,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x204 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 187 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 66 0x63 0x12>;
+-					dmas = <&hpdma 66 0x63 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 66 0x63 0x12>;
++					// dmas = <&hpdma 66 0x63 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -662,10 +662,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x284 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 67 0x43 0x12>;
+-					dmas = <&hpdma 67 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 67 0x43 0x12>;
++					// dmas = <&hpdma 67 0x43 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -674,10 +674,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x304 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 189 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 68 0x43 0x12>;
+-					dmas = <&hpdma 68 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 68 0x43 0x12>;
++					// dmas = <&hpdma 68 0x43 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -686,10 +686,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x384 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 190 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 69 0x43 0x12>;
+-					dmas = <&hpdma 69 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 69 0x43 0x12>;
++					// dmas = <&hpdma 69 0x43 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -698,10 +698,10 @@ index f075d48d2faf..0f40b0d73bd8 100644
  					reg = <0x404 0x70>;
  					#io-channel-cells = <1>;
  					interrupts = <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH>;
--					dmas = <&hpdma 70 0x43 0x12>;
+-					dmas = <&hpdma 70 0x43 0x40012>;
 -					dma-names = "rx";
 +					// add following dma configuration in overlay if dma enabled
-+					// dmas = <&hpdma 70 0x43 0x12>;
++					// dmas = <&hpdma 70 0x43 0x40012>;
 +					// dma-names = "rx";
  					status = "disabled";
  				};
@@ -756,9 +756,9 @@ index f075d48d2faf..0f40b0d73bd8 100644
 +				//        <&hpdma 167 0x20 0x3021>;
 +				// dma-names = "rx", "tx";
  				access-controllers = <&rifsc 40>;
+ 				power-domains = <&d1_pd>;
  				wakeup-source;
- 				status = "disabled";
-@@ -2019,9 +2077,10 @@ i2c8: i2c@46040000 {
+@@ -2020,9 +2078,10 @@ i2c8: i2c@46040000 {
  				resets = <&rcc I2C8_R>;
  				#address-cells = <1>;
  				#size-cells = <0>;
@@ -772,7 +772,7 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				access-controllers = <&rifsc 48>;
  				power-domains = <&d1_pd>;
  				i2c-analog-filter;
-@@ -3101,10 +3160,11 @@ nand-controller@4,0 {
+@@ -3102,10 +3161,11 @@ nand-controller@4,0 {
  				#address-cells = <1>;
  				#size-cells = <0>;
  				interrupts = <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>;
@@ -788,22 +788,32 @@ index f075d48d2faf..0f40b0d73bd8 100644
  				status = "disabled";
  			};
  		};
-@@ -3405,9 +3465,10 @@ mlahb: ahb@1 {
+@@ -3406,16 +3466,18 @@ mlahb: ahb@1 {
  		m33_rproc: m33@0 {
  			compatible = "st,stm32mp2-m33";
  			reg = <0 0>;
 -			resets = <&scmi_reset RST_SCMI_C2_R>,
 -				 <&scmi_reset RST_SCMI_C2_HOLDBOOT_R>;
 -			reset-names = "mcu_rst", "hold_boot";
-+			// add following dma configuration in overlay if required
++			// add following scmi_reset configuration in overlay if required
 +			// resets = <&scmi_reset RST_SCMI_C2_R>,
 +			// 	 <&scmi_reset RST_SCMI_C2_HOLDBOOT_R>;
 +			// reset-names = "mcu_rst", "hold_boot";
  			st,syscfg-cm-state = <&pwr 0x204 0x0000000c>;
  			interrupt-parent = <&intc>;
  			interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>;
+ 			nvmem-cells = <&rsc_tbl_addr>, <&rsc_tbl_size>;
+ 			nvmem-cell-names = "rsc-tbl-addr", "rsc-tbl-size";
+-			power-domains = <&cluster_pd>, <&ret_pd>;
+-			power-domain-names = "default", "sleep";
++			// add following power-domains configuration in overlay if required
++			// power-domains = <&cluster_pd>, <&ret_pd>;
++			// power-domain-names = "default", "sleep";
+ 
+ 			status = "disabled";
+ 		};
 diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-index 17bc087c1bb1..b81253911251 100644
+index 17bc087c1bb13..b81253911251a 100644
 --- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
 @@ -12,8 +12,11 @@ cpu1: cpu@1 {
@@ -821,7 +831,7 @@ index 17bc087c1bb1..b81253911251 100644
  	};
  
 diff --git a/arch/arm64/boot/dts/st/stm32mp255.dtsi b/arch/arm64/boot/dts/st/stm32mp255.dtsi
-index c72ebc4b692b..245d29fc0658 100644
+index c72ebc4b692b4..245d29fc06586 100644
 --- a/arch/arm64/boot/dts/st/stm32mp255.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp255.dtsi
 @@ -173,8 +173,11 @@ gpu: gpu@48280000 {
@@ -839,7 +849,7 @@ index c72ebc4b692b..245d29fc0658 100644
  		status = "disabled";
  
 diff --git a/arch/arm64/boot/dts/st/stm32mp257f-dk.dts b/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
-index 8386a1692f31..ee4aa942ebe1 100644
+index 8386a1692f314..03d39882f67dd 100644
 --- a/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
 +++ b/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
 @@ -198,6 +198,28 @@ wifi_pwrseq: wifi-pwrseq {
@@ -918,7 +928,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  	status = "okay";
  };
  
-@@ -596,6 +619,9 @@ &m0_rproc {
+@@ -596,12 +619,17 @@ &m0_rproc {
  };
  
  &m33_rproc {
@@ -928,7 +938,15 @@ index 8386a1692f31..ee4aa942ebe1 100644
  	mboxes = <&ipcc1 0x100>, <&ipcc1 0x101>, <&ipcc1 2>;
  	mbox-names = "vq0", "vq1", "shutdown";
  	memory-region = <&cm33_cube_fw>, <&cm33_cube_data>,
-@@ -630,6 +656,8 @@ filter0: filter@84  {
+ 			<&ipc_shmem_1>, <&vdev0vring0>,
+ 			<&vdev0vring1>, <&vdev0buffer>,
+ 			<&cm33_sram2>;
++	power-domains = <&cluster_pd>, <&ret_pd>;
++	power-domain-names = "default", "sleep";
+ 	st,syscfg-nsvtor = <&a35ss_syscfg 0x20a8 0xffffff80>;
+ 	status = "okay";
+ };
+@@ -630,6 +658,8 @@ filter0: filter@84  {
  		st,cic-mode = <4>;
  		st,sitf = <&sitf6 0>;
  		st,hpf-filter-cutoff-bp = <625>;
@@ -937,7 +955,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  		status = "okay";
  
  		channel@0 {
-@@ -658,6 +686,8 @@ filter1: filter@104  {
+@@ -658,6 +688,8 @@ filter1: filter@104  {
  		st,cic-mode = <4>;
  		st,sitf = <&sitf6 1>;
  		st,hpf-filter-cutoff-bp = <625>;
@@ -946,7 +964,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  		status = "okay";
  
  		channel@1 {
-@@ -827,6 +857,9 @@ &spi6 {
+@@ -827,6 +859,9 @@ &spi6 {
  	pinctrl-names = "default", "sleep";
  	pinctrl-0 = <&spi6_pins_a>;
  	pinctrl-1 = <&spi6_sleep_pins_a>;
@@ -956,7 +974,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  	status = "disabled";
  };
  
-@@ -847,6 +880,9 @@ &usart1 {
+@@ -847,6 +882,9 @@ &usart1 {
  	pinctrl-1 = <&usart1_sleep_pins_a>;
  	pinctrl-2 = <&usart1_idle_pins_a>;
  	uart-has-rtscts;
@@ -966,7 +984,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  	status = "okay";
  
  	bluetooth {
-@@ -866,8 +902,6 @@ &usart2 {
+@@ -866,8 +904,6 @@ &usart2 {
  	pinctrl-0 = <&usart2_pins_a>;
  	pinctrl-1 = <&usart2_idle_pins_a>;
  	pinctrl-2 = <&usart2_sleep_pins_a>;
@@ -975,7 +993,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  	status = "okay";
  };
  
-@@ -887,6 +921,9 @@ &usart6 {
+@@ -887,6 +923,9 @@ &usart6 {
  	pinctrl-1 = <&usart6_idle_pins_a>;
  	pinctrl-2 = <&usart6_sleep_pins_a>;
  	uart-has-rtscts;
@@ -986,7 +1004,7 @@ index 8386a1692f31..ee4aa942ebe1 100644
  };
  
 diff --git a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
-index bafe74a860a7..967ac535de91 100644
+index bafe74a860a7d..c7a30857e3c86 100644
 --- a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
 +++ b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
 @@ -175,6 +175,28 @@ vdiv_ana0: voltage-divider-ana0 {
@@ -1083,7 +1101,7 @@ index bafe74a860a7..967ac535de91 100644
  	uart-has-rtscts;
  	status = "disabled";
  };
-@@ -640,6 +663,9 @@ &m0_rproc {
+@@ -640,12 +663,17 @@ &m0_rproc {
  };
  
  &m33_rproc {
@@ -1093,7 +1111,15 @@ index bafe74a860a7..967ac535de91 100644
  	mboxes = <&ipcc1 0x100>, <&ipcc1 0x101>, <&ipcc1 2>;
  	mbox-names = "vq0", "vq1", "shutdown";
  	memory-region = <&cm33_cube_fw>, <&cm33_cube_data>,
-@@ -728,6 +754,12 @@ flash0: flash@0 {
+ 			<&ipc_shmem_1>, <&vdev0vring0>,
+ 			<&vdev0vring1>, <&vdev0buffer>,
+ 			<&cm33_sram2>;
++	power-domains = <&cluster_pd>, <&ret_pd>;
++	power-domain-names = "default", "sleep";
+ 	st,syscfg-nsvtor = <&a35ss_syscfg 0x20a8 0xffffff80>;
+ 	status = "okay";
+ };
+@@ -728,6 +756,12 @@ flash0: flash@0 {
  	};
  };
  
@@ -1106,7 +1132,7 @@ index bafe74a860a7..967ac535de91 100644
  &pcie_ep {
  	pinctrl-names = "default", "init";
  	pinctrl-0 = <&pcie_pins_a>;
-@@ -835,6 +867,9 @@ &spi3 {
+@@ -835,6 +869,9 @@ &spi3 {
  	pinctrl-names = "default", "sleep";
  	pinctrl-0 = <&spi3_pins_a>;
  	pinctrl-1 = <&spi3_sleep_pins_a>;
@@ -1116,7 +1142,7 @@ index bafe74a860a7..967ac535de91 100644
  	status = "disabled";
  };
  
-@@ -842,6 +877,9 @@ &spi8 {
+@@ -842,6 +879,9 @@ &spi8 {
  	pinctrl-names = "default", "sleep";
  	pinctrl-0 = <&spi8_pins_a>;
  	pinctrl-1 = <&spi8_sleep_pins_a>;
@@ -1126,7 +1152,7 @@ index bafe74a860a7..967ac535de91 100644
  	status = "disabled";
  };
  
-@@ -860,8 +898,6 @@ &usart2 {
+@@ -860,8 +900,6 @@ &usart2 {
  	pinctrl-0 = <&usart2_pins_a>;
  	pinctrl-1 = <&usart2_idle_pins_a>;
  	pinctrl-2 = <&usart2_sleep_pins_a>;
@@ -1135,7 +1161,7 @@ index bafe74a860a7..967ac535de91 100644
  	status = "okay";
  };
  
-@@ -881,6 +917,9 @@ &usart6 {
+@@ -881,6 +919,9 @@ &usart6 {
  	pinctrl-1 = <&usart6_idle_pins_a>;
  	pinctrl-2 = <&usart6_sleep_pins_a>;
  	uart-has-rtscts;
@@ -1146,7 +1172,7 @@ index bafe74a860a7..967ac535de91 100644
  };
  
 diff --git a/arch/arm64/boot/dts/st/stm32mp25xc.dtsi b/arch/arm64/boot/dts/st/stm32mp25xc.dtsi
-index 302335f80958..c40e19d3e3a2 100644
+index 302335f80958b..c40e19d3e3a2a 100644
 --- a/arch/arm64/boot/dts/st/stm32mp25xc.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp25xc.dtsi
 @@ -11,9 +11,10 @@ cryp1: crypto@42030000 {
@@ -1178,7 +1204,7 @@ index 302335f80958..c40e19d3e3a2 100644
  		power-domains = <&d1_pd>;
  		status = "disabled";
 diff --git a/arch/arm64/boot/dts/st/stm32mp25xf.dtsi b/arch/arm64/boot/dts/st/stm32mp25xf.dtsi
-index 302335f80958..c40e19d3e3a2 100644
+index 302335f80958b..c40e19d3e3a2a 100644
 --- a/arch/arm64/boot/dts/st/stm32mp25xf.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp25xf.dtsi
 @@ -11,9 +11,10 @@ cryp1: crypto@42030000 {

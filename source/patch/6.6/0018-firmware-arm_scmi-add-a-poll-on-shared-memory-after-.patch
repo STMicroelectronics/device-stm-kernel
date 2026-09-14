@@ -1,0 +1,49 @@
+From 11a7139efcb3a6c7a423d3dca79591aa1525f028 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Tue, 11 Aug 2026 18:46:05 +0200
+Subject: [PATCH 18/20] firmware: arm_scmi: add a poll on shared memory after
+ timeout
+
+For request completed by an interrupt response, after a timeout add
+a poll on shared memory to check if request has been completed.
+
+See details in OSTLK-5988 Jira ticket
+---
+ drivers/firmware/arm_scmi/driver.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/firmware/arm_scmi/driver.c b/drivers/firmware/arm_scmi/driver.c
+index 59c1e82843a35..f011c4c9a9b91 100644
+--- a/drivers/firmware/arm_scmi/driver.c
++++ b/drivers/firmware/arm_scmi/driver.c
+@@ -1167,10 +1167,23 @@ static int scmi_wait_for_reply(struct device *dev, const struct scmi_desc *desc,
+ 		/* And we wait for the response. */
+ 		if (!wait_for_completion_timeout(&xfer->done,
+ 						 msecs_to_jiffies(timeout_ms))) {
+-			dev_err(dev, "timed out in resp(caller: %pS)\n",
+-				(void *)_RET_IP_);
+-			ret = -ETIMEDOUT;
+-			scmi_inc_count(info->dbg, XFERS_RESPONSE_TIMEOUT);
++			bool ooo = false;
++
++			if (scmi_xfer_done_no_timeout(cinfo, xfer, &ooo)) {
++				unsigned long flags;
++
++				spin_lock_irqsave(&xfer->lock, flags);
++				if (xfer->state == SCMI_XFER_SENT_OK) {
++					desc->ops->fetch_response(cinfo, xfer);
++					xfer->state = SCMI_XFER_RESP_OK;
++				}
++				spin_unlock_irqrestore(&xfer->lock, flags);
++			} else {
++				dev_err(dev, "timed out in resp(caller: %pS)\n",
++					(void *)_RET_IP_);
++				ret = -ETIMEDOUT;
++				scmi_inc_count(info->dbg, XFERS_RESPONSE_TIMEOUT);
++			}
+ 		}
+ 	}
+ 
+-- 
+2.34.1
+

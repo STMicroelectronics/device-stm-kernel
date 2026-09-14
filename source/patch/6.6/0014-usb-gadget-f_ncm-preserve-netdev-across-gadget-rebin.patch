@@ -1,7 +1,8 @@
-From ab47ef56de15563d2be871dd82745b031046c542 Mon Sep 17 00:00:00 2001
+From 2ccf801e04ec80f42d8a1ca79158fb032ab754da Mon Sep 17 00:00:00 2001
 From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
 Date: Thu, 7 May 2026 11:57:49 +0200
-Subject: [PATCH] usb: gadget: f_ncm: preserve netdev across gadget rebinds
+Subject: [PATCH 14/20] usb: gadget: f_ncm: preserve netdev across gadget
+ rebinds
 
 Repeated USB tethering enable/disable cycles could break NCM, with symptoms
 including missing ncm0 on later enables and crashes in netdev lifecycle paths.
@@ -23,14 +24,14 @@ adapted to this kernel tree.
 With this change, repeated transitions between no-data-transfer and USB
 tethering complete successfully.
 ---
- drivers/usb/gadget/function/f_ncm.c   | 60 ++++++++++++++++++---------
+ drivers/usb/gadget/function/f_ncm.c   | 59 ++++++++++++++++++---------
  drivers/usb/gadget/function/u_ether.c | 28 ++++++++++++-
  drivers/usb/gadget/function/u_ether.h | 26 ++++++++++++
  drivers/usb/gadget/function/u_ncm.h   |  2 +-
- 4 files changed, 94 insertions(+), 22 deletions(-)
+ 4 files changed, 93 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/function/f_ncm.c
-index 1dc66cae7c40b..5bf3748279d4e 100644
+index a998c85e0ede7..2ff6c5a018c72 100644
 --- a/drivers/usb/gadget/function/f_ncm.c
 +++ b/drivers/usb/gadget/function/f_ncm.c
 @@ -1421,6 +1421,7 @@ static int ncm_bind(struct usb_configuration *c, struct usb_function *f)
@@ -41,7 +42,7 @@ index 1dc66cae7c40b..5bf3748279d4e 100644
  
  	if (!can_support_ecm(cdev->gadget))
  		return -EINVAL;
-@@ -1436,22 +1437,26 @@ static int ncm_bind(struct usb_configuration *c, struct usb_function *f)
+@@ -1436,25 +1437,28 @@ static int ncm_bind(struct usb_configuration *c, struct usb_function *f)
  		f->os_desc_table[0].os_desc = &ncm_opts->ncm_os_desc;
  	}
  
@@ -75,14 +76,16 @@ index 1dc66cae7c40b..5bf3748279d4e 100644
 +		}
 +		attached = true;
  	}
-+
+ 
+ 	ncm_string_defs[1].s = ncm->ethaddr;
+ 
 +	ncm_opts->bind_count++;
 +	mutex_unlock(&ncm_opts->lock);
 +
  	us = usb_gstrings_attach(cdev, ncm_strings,
  				 ARRAY_SIZE(ncm_string_defs));
  	if (IS_ERR(us)) {
-@@ -1555,12 +1560,25 @@ static int ncm_bind(struct usb_configuration *c, struct usb_function *f)
+@@ -1558,12 +1562,25 @@ static int ncm_bind(struct usb_configuration *c, struct usb_function *f)
  	return 0;
  
  fail:
@@ -110,7 +113,7 @@ index 1dc66cae7c40b..5bf3748279d4e 100644
  	}
  
  	ERROR(cdev, "%s: can't bind, err %d\n", f->name, status);
-@@ -1608,7 +1626,10 @@ static void ncm_free_inst(struct usb_function_instance *f)
+@@ -1611,7 +1628,10 @@ static void ncm_free_inst(struct usb_function_instance *f)
  	struct f_ncm_opts *opts;
  
  	opts = container_of(f, struct f_ncm_opts, func_inst);
@@ -122,7 +125,7 @@ index 1dc66cae7c40b..5bf3748279d4e 100644
  	kfree(opts->ncm_interf_group);
  	kfree(opts);
  }
-@@ -1687,8 +1708,9 @@ static void ncm_unbind(struct usb_configuration *c, struct usb_function *f)
+@@ -1690,8 +1710,9 @@ static void ncm_unbind(struct usb_configuration *c, struct usb_function *f)
  	kfree(ncm->notify_req->buf);
  	usb_ep_free_request(ncm->notify, ncm->notify_req);
  

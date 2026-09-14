@@ -1,14 +1,14 @@
-From b9e4ff87861d15779337ab3d76bba49e29f3ec60 Mon Sep 17 00:00:00 2001
+From a9e83ea4dc5a3036f64294c32b1a0beafeed1338 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:52:43 +0100
-Subject: [PATCH 09/13] dts: st: enable trusty driver
+Subject: [PATCH 09/20] dts: st: enable trusty driver
 
 ---
  arch/arm64/boot/dts/st/stm32mp251.dtsi | 25 +++++++++++++++++++++++++
  1 file changed, 25 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-index 0f40b0d73bd8..be1bca88a893 100644
+index 7b4e1455c4d20..f4dea0662a617 100644
 --- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
 +++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
 @@ -92,6 +92,31 @@ clk_rcbsec: clk-rcbsec {

@@ -1,7 +1,7 @@
-From cf55a7c997e5f33fbe573b8aa0db871eb48038fd Mon Sep 17 00:00:00 2001
+From 492904d75012c369a979b422488f75b939c49863 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:51:16 +0100
-Subject: [PATCH 08/13] drivers: add Trusty OS support
+Subject: [PATCH 08/20] drivers: add Trusty OS support
 
 ---
  .../devicetree/bindings/trusty/trusty-irq.txt |   67 +
@@ -68,7 +68,7 @@ Subject: [PATCH 08/13] drivers: add Trusty OS support
 
 diff --git a/Documentation/devicetree/bindings/trusty/trusty-irq.txt b/Documentation/devicetree/bindings/trusty/trusty-irq.txt
 new file mode 100644
-index 000000000000..cbb545ad452b
+index 0000000000000..cbb545ad452bf
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/trusty/trusty-irq.txt
 @@ -0,0 +1,67 @@
@@ -141,7 +141,7 @@ index 000000000000..cbb545ad452b
 +Must be a child of the node that provides the trusty std/fast call interface.
 diff --git a/Documentation/devicetree/bindings/trusty/trusty-smc.txt b/Documentation/devicetree/bindings/trusty/trusty-smc.txt
 new file mode 100644
-index 000000000000..1b39ad317c67
+index 0000000000000..1b39ad317c678
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/trusty/trusty-smc.txt
 @@ -0,0 +1,6 @@
@@ -152,7 +152,7 @@ index 000000000000..1b39ad317c67
 +Required properties:
 +- compatible: "android,trusty-smc-v1"
 diff --git a/drivers/Kconfig b/drivers/Kconfig
-index efb66e25fa2d..000e562961b7 100644
+index efb66e25fa2dd..000e562961b7b 100644
 --- a/drivers/Kconfig
 +++ b/drivers/Kconfig
 @@ -87,6 +87,8 @@ source "drivers/hwmon/Kconfig"
@@ -165,7 +165,7 @@ index efb66e25fa2d..000e562961b7 100644
  
  source "drivers/ssb/Kconfig"
 diff --git a/drivers/Makefile b/drivers/Makefile
-index 1bec7819a837..e1dc06105d50 100644
+index 1bec7819a837a..e1dc06105d507 100644
 --- a/drivers/Makefile
 +++ b/drivers/Makefile
 @@ -123,6 +123,7 @@ obj-$(CONFIG_W1)		+= w1/
@@ -178,7 +178,7 @@ index 1bec7819a837..e1dc06105d50 100644
  obj-$(CONFIG_BT)		+= bluetooth/
 diff --git a/drivers/trusty/Kconfig b/drivers/trusty/Kconfig
 new file mode 100644
-index 000000000000..92b164a53226
+index 0000000000000..92b164a532266
 --- /dev/null
 +++ b/drivers/trusty/Kconfig
 @@ -0,0 +1,117 @@
@@ -301,7 +301,7 @@ index 000000000000..92b164a53226
 +endmenu
 diff --git a/drivers/trusty/Makefile b/drivers/trusty/Makefile
 new file mode 100644
-index 000000000000..9abd80fa04e0
+index 0000000000000..9abd80fa04e0c
 --- /dev/null
 +++ b/drivers/trusty/Makefile
 @@ -0,0 +1,16 @@
@@ -323,7 +323,7 @@ index 000000000000..9abd80fa04e0
 +ccflags-y			+= -I$(src) -I$(src)/../../include
 diff --git a/drivers/trusty/trusty-ipc-trace.h b/drivers/trusty/trusty-ipc-trace.h
 new file mode 100644
-index 000000000000..3f738d688bc2
+index 0000000000000..3f738d688bc21
 --- /dev/null
 +++ b/drivers/trusty/trusty-ipc-trace.h
 @@ -0,0 +1,249 @@
@@ -578,7 +578,7 @@ index 000000000000..3f738d688bc2
 +#include <trace/define_trace.h>
 diff --git a/drivers/trusty/trusty-ipc.c b/drivers/trusty/trusty-ipc.c
 new file mode 100644
-index 000000000000..62e120daf306
+index 0000000000000..62e120daf306b
 --- /dev/null
 +++ b/drivers/trusty/trusty-ipc.c
 @@ -0,0 +1,2818 @@
@@ -3402,7 +3402,7 @@ index 000000000000..62e120daf306
 +MODULE_LICENSE("GPL v2");
 diff --git a/drivers/trusty/trusty-irq-trace.h b/drivers/trusty/trusty-irq-trace.h
 new file mode 100644
-index 000000000000..3df61b8ecbb9
+index 0000000000000..3df61b8ecbb96
 --- /dev/null
 +++ b/drivers/trusty/trusty-irq-trace.h
 @@ -0,0 +1,32 @@
@@ -3440,7 +3440,7 @@ index 000000000000..3df61b8ecbb9
 +#include <trace/define_trace.h>
 diff --git a/drivers/trusty/trusty-irq.c b/drivers/trusty/trusty-irq.c
 new file mode 100644
-index 000000000000..6bee4318bac3
+index 0000000000000..6bee4318bac39
 --- /dev/null
 +++ b/drivers/trusty/trusty-irq.c
 @@ -0,0 +1,644 @@
@@ -4090,7 +4090,7 @@ index 000000000000..6bee4318bac3
 +#include "trusty-irq-trace.h"
 diff --git a/drivers/trusty/trusty-irq.h b/drivers/trusty/trusty-irq.h
 new file mode 100644
-index 000000000000..d3444f971d82
+index 0000000000000..d3444f971d822
 --- /dev/null
 +++ b/drivers/trusty/trusty-irq.h
 @@ -0,0 +1,17 @@
@@ -4113,7 +4113,7 @@ index 000000000000..d3444f971d82
 +#endif /* _TRUSTY_IRQ_H */
 diff --git a/drivers/trusty/trusty-log.c b/drivers/trusty/trusty-log.c
 new file mode 100644
-index 000000000000..0e1f92f55e0e
+index 0000000000000..0e1f92f55e0e5
 --- /dev/null
 +++ b/drivers/trusty/trusty-log.c
 @@ -0,0 +1,988 @@
@@ -5107,7 +5107,7 @@ index 000000000000..0e1f92f55e0e
 +MODULE_DESCRIPTION("Trusty logging driver");
 diff --git a/drivers/trusty/trusty-log.h b/drivers/trusty/trusty-log.h
 new file mode 100644
-index 000000000000..b9d07ba4068c
+index 0000000000000..b9d07ba4068ce
 --- /dev/null
 +++ b/drivers/trusty/trusty-log.h
 @@ -0,0 +1,27 @@
@@ -5140,7 +5140,7 @@ index 000000000000..b9d07ba4068c
 +#endif
 diff --git a/drivers/trusty/trusty-mem.c b/drivers/trusty/trusty-mem.c
 new file mode 100644
-index 000000000000..8a360298e501
+index 0000000000000..8a360298e5017
 --- /dev/null
 +++ b/drivers/trusty/trusty-mem.c
 @@ -0,0 +1,139 @@
@@ -5285,7 +5285,7 @@ index 000000000000..8a360298e501
 +}
 diff --git a/drivers/trusty/trusty-sched-share-api.h b/drivers/trusty/trusty-sched-share-api.h
 new file mode 100644
-index 000000000000..412704a6fbe8
+index 0000000000000..412704a6fbe89
 --- /dev/null
 +++ b/drivers/trusty/trusty-sched-share-api.h
 @@ -0,0 +1,27 @@
@@ -5318,7 +5318,7 @@ index 000000000000..412704a6fbe8
 +#endif /* _TRUSTY_SCHED_SHARE_API_H_ */
 diff --git a/drivers/trusty/trusty-sched-share.c b/drivers/trusty/trusty-sched-share.c
 new file mode 100644
-index 000000000000..beb9602d4729
+index 0000000000000..beb9602d4729f
 --- /dev/null
 +++ b/drivers/trusty/trusty-sched-share.c
 @@ -0,0 +1,288 @@
@@ -5612,7 +5612,7 @@ index 000000000000..beb9602d4729
 +}
 diff --git a/drivers/trusty/trusty-sched-share.h b/drivers/trusty/trusty-sched-share.h
 new file mode 100644
-index 000000000000..7e59eecbca12
+index 0000000000000..7e59eecbca121
 --- /dev/null
 +++ b/drivers/trusty/trusty-sched-share.h
 @@ -0,0 +1,58 @@
@@ -5676,7 +5676,7 @@ index 000000000000..7e59eecbca12
 +#endif /* _TRUSTY_SCHED_SHARE_H_ */
 diff --git a/drivers/trusty/trusty-smc-arm.S b/drivers/trusty/trusty-smc-arm.S
 new file mode 100644
-index 000000000000..8ff83547d33f
+index 0000000000000..8ff83547d33f7
 --- /dev/null
 +++ b/drivers/trusty/trusty-smc-arm.S
 @@ -0,0 +1,41 @@
@@ -5723,7 +5723,7 @@ index 000000000000..8ff83547d33f
 +ENDPROC(trusty_smc8)
 diff --git a/drivers/trusty/trusty-smc-arm64.S b/drivers/trusty/trusty-smc-arm64.S
 new file mode 100644
-index 000000000000..14c8fed28a5e
+index 0000000000000..14c8fed28a5e1
 --- /dev/null
 +++ b/drivers/trusty/trusty-smc-arm64.S
 @@ -0,0 +1,35 @@
@@ -5764,7 +5764,7 @@ index 000000000000..14c8fed28a5e
 +SYM_FUNC_END(trusty_smc8)
 diff --git a/drivers/trusty/trusty-smc.h b/drivers/trusty/trusty-smc.h
 new file mode 100644
-index 000000000000..b53e5abb4d05
+index 0000000000000..b53e5abb4d056
 --- /dev/null
 +++ b/drivers/trusty/trusty-smc.h
 @@ -0,0 +1,26 @@
@@ -5796,7 +5796,7 @@ index 000000000000..b53e5abb4d05
 +#endif /* _TRUSTY_SMC_H */
 diff --git a/drivers/trusty/trusty-test.c b/drivers/trusty/trusty-test.c
 new file mode 100644
-index 000000000000..2b0fdb05b289
+index 0000000000000..2b0fdb05b289d
 --- /dev/null
 +++ b/drivers/trusty/trusty-test.c
 @@ -0,0 +1,441 @@
@@ -6243,7 +6243,7 @@ index 000000000000..2b0fdb05b289
 +MODULE_DESCRIPTION("Trusty test driver");
 diff --git a/drivers/trusty/trusty-test.h b/drivers/trusty/trusty-test.h
 new file mode 100644
-index 000000000000..eea7beb96876
+index 0000000000000..eea7beb968763
 --- /dev/null
 +++ b/drivers/trusty/trusty-test.h
 @@ -0,0 +1,13 @@
@@ -6262,7 +6262,7 @@ index 000000000000..eea7beb96876
 +#endif /* _TRUSTY_TEST_H */
 diff --git a/drivers/trusty/trusty-trace.h b/drivers/trusty/trusty-trace.h
 new file mode 100644
-index 000000000000..e587ae1c72ca
+index 0000000000000..e587ae1c72cab
 --- /dev/null
 +++ b/drivers/trusty/trusty-trace.h
 @@ -0,0 +1,268 @@
@@ -6536,7 +6536,7 @@ index 000000000000..e587ae1c72ca
 +#include <trace/define_trace.h>
 diff --git a/drivers/trusty/trusty-virtio.c b/drivers/trusty/trusty-virtio.c
 new file mode 100644
-index 000000000000..090dbc153009
+index 0000000000000..090dbc1530090
 --- /dev/null
 +++ b/drivers/trusty/trusty-virtio.c
 @@ -0,0 +1,868 @@
@@ -7410,7 +7410,7 @@ index 000000000000..090dbc153009
 +MODULE_SOFTDEP("pre: trusty-ipc");
 diff --git a/drivers/trusty/trusty.c b/drivers/trusty/trusty.c
 new file mode 100644
-index 000000000000..256e492c4517
+index 0000000000000..256e492c4517c
 --- /dev/null
 +++ b/drivers/trusty/trusty.c
 @@ -0,0 +1,1279 @@
@@ -8695,7 +8695,7 @@ index 000000000000..256e492c4517
 +MODULE_DESCRIPTION("Trusty core driver");
 diff --git a/include/linux/trusty/arm_ffa.h b/include/linux/trusty/arm_ffa.h
 new file mode 100644
-index 000000000000..95d31b32bac6
+index 0000000000000..95d31b32bac6d
 --- /dev/null
 +++ b/include/linux/trusty/arm_ffa.h
 @@ -0,0 +1,597 @@
@@ -9298,7 +9298,7 @@ index 000000000000..95d31b32bac6
 +#endif /* __LINUX_TRUSTY_ARM_FFA_H */
 diff --git a/include/linux/trusty/sm_err.h b/include/linux/trusty/sm_err.h
 new file mode 100644
-index 000000000000..f6504448c6c3
+index 0000000000000..f6504448c6c32
 --- /dev/null
 +++ b/include/linux/trusty/sm_err.h
 @@ -0,0 +1,28 @@
@@ -9332,7 +9332,7 @@ index 000000000000..f6504448c6c3
 +#endif
 diff --git a/include/linux/trusty/smcall.h b/include/linux/trusty/smcall.h
 new file mode 100644
-index 000000000000..9ce498d90d7c
+index 0000000000000..9ce498d90d7cf
 --- /dev/null
 +++ b/include/linux/trusty/smcall.h
 @@ -0,0 +1,154 @@
@@ -9492,7 +9492,7 @@ index 000000000000..9ce498d90d7c
 +#endif /* __LINUX_TRUSTY_SMCALL_H */
 diff --git a/include/linux/trusty/trusty.h b/include/linux/trusty/trusty.h
 new file mode 100644
-index 000000000000..d8b4f2d9905c
+index 0000000000000..d8b4f2d9905cb
 --- /dev/null
 +++ b/include/linux/trusty/trusty.h
 @@ -0,0 +1,139 @@
@@ -9637,7 +9637,7 @@ index 000000000000..d8b4f2d9905c
 +#endif
 diff --git a/include/linux/trusty/trusty_ipc.h b/include/linux/trusty/trusty_ipc.h
 new file mode 100644
-index 000000000000..1fe74757f414
+index 0000000000000..1fe74757f4143
 --- /dev/null
 +++ b/include/linux/trusty/trusty_ipc.h
 @@ -0,0 +1,89 @@
@@ -9732,7 +9732,7 @@ index 000000000000..1fe74757f414
 +#endif /* __LINUX_TRUSTY_TRUSTY_IPC_H */
 diff --git a/include/uapi/linux/trusty/ipc.h b/include/uapi/linux/trusty/ipc.h
 new file mode 100644
-index 000000000000..dc70a74a0cca
+index 0000000000000..dc70a74a0cca2
 --- /dev/null
 +++ b/include/uapi/linux/trusty/ipc.h
 @@ -0,0 +1,66 @@
