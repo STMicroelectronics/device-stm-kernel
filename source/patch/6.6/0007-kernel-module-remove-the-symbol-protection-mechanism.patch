@@ -1,7 +1,7 @@
-From 4419de3ff96527f7d4bc79d28b4cebd4b65ffc19 Mon Sep 17 00:00:00 2001
+From e0026ba22c954a44dfaab1f9997e844526dd3695 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:48:41 +0100
-Subject: [PATCH 07/20] kernel: module: remove the symbol protection mechanism
+Subject: [PATCH 07/28] kernel: module: remove the symbol protection mechanism
 
 The GKI is not yet integrated, remove the symbol protection mechanism.
 

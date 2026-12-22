@@ -1,0 +1,37 @@
+From 810ad88647ff6fc79ec0277cef07731637c62e3b Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Wed, 7 Oct 2026 17:18:15 +0200
+Subject: [PATCH 23/28] ASoC: wm8960: add multiple endpoints support
+
+Support multiple endpoints on WM8960 codec port when used in of_graph context.
+
+This patch allows to share the codec port between two CPU DAIs.
+---
+ sound/soc/codecs/wm8960.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/sound/soc/codecs/wm8960.c b/sound/soc/codecs/wm8960.c
+index 8fca3cc301d07..65a2de28c8948 100644
+--- a/sound/soc/codecs/wm8960.c
++++ b/sound/soc/codecs/wm8960.c
+@@ -1386,9 +1386,17 @@ static int wm8960_probe(struct snd_soc_component *component)
+ 	return 0;
+ }
+ 
++static int wm8960_of_xlate_dai_id(struct snd_soc_component *component,
++				   struct device_node *endpoint)
++{
++	/* return dai id 0, whatever the endpoint index */
++	return 0;
++}
++
+ static const struct snd_soc_component_driver soc_component_dev_wm8960 = {
+ 	.probe			= wm8960_probe,
+ 	.set_bias_level		= wm8960_set_bias_level,
++	.of_xlate_dai_id	= wm8960_of_xlate_dai_id,
+ 	.suspend_bias_off	= 1,
+ 	.idle_bias_on		= 1,
+ 	.use_pmdown_time	= 1,
+-- 
+2.34.1
+

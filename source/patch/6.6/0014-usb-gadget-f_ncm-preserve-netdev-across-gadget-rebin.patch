@@ -1,7 +1,7 @@
-From 2ccf801e04ec80f42d8a1ca79158fb032ab754da Mon Sep 17 00:00:00 2001
+From a28160a5d3087bb017049d1786125fcda6126481 Mon Sep 17 00:00:00 2001
 From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
 Date: Thu, 7 May 2026 11:57:49 +0200
-Subject: [PATCH 14/20] usb: gadget: f_ncm: preserve netdev across gadget
+Subject: [PATCH 14/28] usb: gadget: f_ncm: preserve netdev across gadget
  rebinds
 
 Repeated USB tethering enable/disable cycles could break NCM, with symptoms

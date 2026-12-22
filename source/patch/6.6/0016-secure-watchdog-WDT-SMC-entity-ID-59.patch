@@ -1,7 +1,7 @@
-From 864d89e6ef3395cfd70aa3da8fcf5487a2e1fa6c Mon Sep 17 00:00:00 2001
+From aa123e0a58fa03e74d96ccaa9999e2837cd24565 Mon Sep 17 00:00:00 2001
 From: Yves COPPEAUX <yves.coppeaux@st.com>
 Date: Thu, 23 Jul 2026 14:29:05 +0200
-Subject: [PATCH 16/20] secure watchdog : WDT SMC entity ID (59)
+Subject: [PATCH 16/28] secure watchdog : WDT SMC entity ID (59)
 
 ---
  arch/arm64/boot/dts/st/stm32mp251.dtsi | 2 +-

@@ -1,7 +1,7 @@
-From abec88ff5696b97b9af2b12d208682d114613258 Mon Sep 17 00:00:00 2001
+From be73f20ceba8c7d4ceb98a5efd7839e2516808d7 Mon Sep 17 00:00:00 2001
 From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
 Date: Fri, 24 Jul 2026 14:12:02 +0200
-Subject: [PATCH 15/20] drm:stm:ltdc: force LxC1R to its reset value as a
+Subject: [PATCH 15/28] drm:stm:ltdc: force LxC1R to its reset value as a
  workaround
 
 On STM32MP25, the per-layer configuration register LxC1R (LTDC_L1C1R + layer

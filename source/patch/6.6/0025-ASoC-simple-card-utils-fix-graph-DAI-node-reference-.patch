@@ -1,0 +1,38 @@
+From 54d7bee67dfaaf60b1bd15423803a23e54566043 Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Thu, 22 Oct 2026 15:46:23 +0200
+Subject: [PATCH 25/28] ASoC: simple-card-utils: fix graph DAI node reference
+ counting
+
+Acquire a reference when storing the graph node in dlc->of_node in both DAI
+resolution paths. Otherwise, automatic local cleanup and card cleanup release
+the same reference twice.
+---
+ sound/soc/generic/simple-card-utils.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/sound/soc/generic/simple-card-utils.c b/sound/soc/generic/simple-card-utils.c
+index 86ccd044b93c4..5265cd59a368f 100644
+--- a/sound/soc/generic/simple-card-utils.c
++++ b/sound/soc/generic/simple-card-utils.c
+@@ -1076,7 +1076,7 @@ int asoc_graph_parse_dai(struct device *dev, struct device_node *ep,
+ 	args.np = ep;
+ 	dai = snd_soc_get_dai_via_args(&args);
+ 	if (dai) {
+-		dlc->of_node  = node;
++		dlc->of_node  = of_node_get(node);
+ 		dlc->dai_name = snd_soc_dai_name_get(dai);
+ 		dlc->dai_args = snd_soc_copy_dai_args(dev, &args);
+ 		if (!dlc->dai_args)
+@@ -1113,6 +1113,8 @@ int asoc_graph_parse_dai(struct device *dev, struct device_node *ep,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	dlc->of_node = of_node_get(node);
++
+ parse_dai_end:
+ 	if (is_single_link)
+ 		*is_single_link = of_graph_get_endpoint_count(node) == 1;
+-- 
+2.34.1
+

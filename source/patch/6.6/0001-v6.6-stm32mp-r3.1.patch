@@ -1,7 +1,7 @@
-From a63ca82f74507e9d65c33cca92dc122bd57b577b Mon Sep 17 00:00:00 2001
+From 614414ee3d1927ff9e3f06ad71ba88109856b3ef Mon Sep 17 00:00:00 2001
 From: Christophe Priouzeau <christophe.priouzeau@foss.st.com>
 Date: Mon, 30 Mar 2026 18:24:11 +0200
-Subject: [PATCH 01/20] v6.6-stm32mp-r3.1
+Subject: [PATCH 01/28] v6.6-stm32mp-r3.1
 
 ---
  CODE_OF_CONDUCT.md                            |   73 +

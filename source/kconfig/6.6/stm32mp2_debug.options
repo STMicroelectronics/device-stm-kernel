@@ -1,0 +1,11 @@
+In case of memory corruption (kernel panic), suggest to enable following options (in stm32mp2_debug.fragment) :
+
+CONFIG_INIT_ON_FREE_DEFAULT_ON=y
+CONFIG_DEBUG_PAGEALLOC=y
+CONFIG_DEBUG_PAGEALLOC_ENABLE_DEFAULT=y
+CONFIG_SLUB_DEBUG_ON=y
+CONFIG_KASAN=y
+CONFIG_DEBUG_LIST=y
+
+In case of memory allocation problems (out of memory), suggest to enable following options (in stm32mp2_debug.fragment) :
+CONFIG_KMEMLEAK=y

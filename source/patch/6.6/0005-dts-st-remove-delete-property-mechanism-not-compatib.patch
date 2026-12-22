@@ -1,7 +1,7 @@
-From 2d6165af5a82066a2d5b2c5d28da638e455c4c75 Mon Sep 17 00:00:00 2001
+From 28be8ef56360d3a0f686993c394e29a7b44d8150 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:46:37 +0100
-Subject: [PATCH 05/20] dts: st: remove delete property mechanism not
+Subject: [PATCH 05/28] dts: st: remove delete property mechanism not
  compatible with overlay
 
 Put in comment what can be deleted in dtsi (mainly dma)

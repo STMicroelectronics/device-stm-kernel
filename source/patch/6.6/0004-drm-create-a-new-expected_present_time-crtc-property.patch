@@ -1,7 +1,7 @@
-From d714728907fd36f428c5885154339e3936a6aafa Mon Sep 17 00:00:00 2001
+From 1fe8d1b883ee14dc78bf95b7a02cf9285c62cc83 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:43:27 +0100
-Subject: [PATCH 04/20] drm: create a new expected_present_time crtc property
+Subject: [PATCH 04/28] drm: create a new expected_present_time crtc property
 
 This commit adds to the drm core driver a generic helper to register the property.
 Its content is decoded by the core and provided in the crtc's associated state structure.

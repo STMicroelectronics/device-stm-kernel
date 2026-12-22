@@ -1,7 +1,7 @@
-From f4e3fc0e7e4d225939f3c2246dd0398a71b7c375 Mon Sep 17 00:00:00 2001
+From 3d84708ab6812f506cc91766b602d350d055e64b Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Mon, 7 Sep 2026 09:40:09 +0200
-Subject: [PATCH 20/20] kernel: add gpu_work_period tracepoint
+Subject: [PATCH 20/28] kernel: add gpu_work_period tracepoint
 
 Add tracepoint expected by gpuservice defined in AOSP frameworks/native/services/gpuservice/gpuwork/
 

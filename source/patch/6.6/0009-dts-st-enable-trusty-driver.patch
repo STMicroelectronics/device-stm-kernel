@@ -1,7 +1,7 @@
-From a9e83ea4dc5a3036f64294c32b1a0beafeed1338 Mon Sep 17 00:00:00 2001
+From 15a3935591fb7616c5ee32fb12dadd63ed0c0890 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:52:43 +0100
-Subject: [PATCH 09/20] dts: st: enable trusty driver
+Subject: [PATCH 09/28] dts: st: enable trusty driver
 
 ---
  arch/arm64/boot/dts/st/stm32mp251.dtsi | 25 +++++++++++++++++++++++++

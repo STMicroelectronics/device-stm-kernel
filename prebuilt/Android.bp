@@ -1,0 +1,3 @@
+package {
+    default_applicable_licenses: ["device_stm_stm32mp2_kernel_prebuilt_license"],
+}

@@ -1,7 +1,7 @@
-From 492904d75012c369a979b422488f75b939c49863 Mon Sep 17 00:00:00 2001
+From a115e941292ed13ce827d109c12bc05a6ec1e5ee Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:51:16 +0100
-Subject: [PATCH 08/20] drivers: add Trusty OS support
+Subject: [PATCH 08/28] drivers: add Trusty OS support
 
 ---
  .../devicetree/bindings/trusty/trusty-irq.txt |   67 +

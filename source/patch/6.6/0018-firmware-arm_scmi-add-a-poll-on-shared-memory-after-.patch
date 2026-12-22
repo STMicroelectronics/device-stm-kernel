@@ -1,7 +1,7 @@
-From 11a7139efcb3a6c7a423d3dca79591aa1525f028 Mon Sep 17 00:00:00 2001
+From 0e35163057024057a1590fbbaf20b6f8c8318112 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 11 Aug 2026 18:46:05 +0200
-Subject: [PATCH 18/20] firmware: arm_scmi: add a poll on shared memory after
+Subject: [PATCH 18/28] firmware: arm_scmi: add a poll on shared memory after
  timeout
 
 For request completed by an interrupt response, after a timeout add

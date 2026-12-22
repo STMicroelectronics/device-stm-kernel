@@ -1,7 +1,7 @@
-From 66b9e2c9c60599e8d842afa097ebc180ede6eda3 Mon Sep 17 00:00:00 2001
+From d088a5fae4572832950d503523e9073b572a670c Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 11 Aug 2026 18:37:24 +0200
-Subject: [PATCH 17/20] firmware: arm_scmi: defer RX handling to a work item
+Subject: [PATCH 17/28] firmware: arm_scmi: defer RX handling to a work item
 
 see details in OSTLK-5988 JIRA ticket
 ---

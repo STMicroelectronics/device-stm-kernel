@@ -1,7 +1,7 @@
-From 471c38101b8f67d45fe71466ed0fa43ade35cb4d Mon Sep 17 00:00:00 2001
+From 236b1be629a0200bf58351959bb714374e5c09ec Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:54:43 +0100
-Subject: [PATCH 11/20] ANDROID: drivers: drm: LTDC blending in line with
+Subject: [PATCH 11/28] ANDROID: drivers: drm: LTDC blending in line with
  Android blending method
 
 ---

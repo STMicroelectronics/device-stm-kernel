@@ -1,0 +1,46 @@
+From fa6a709980476c4f8e68e821cb5383bcfca118e4 Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Wed, 7 Oct 2026 13:41:55 +0200
+Subject: [PATCH 21/28] dts:st: add SAI4 pinctrl configuration
+
+Add default and sleep pinctrl definitions for SAI4 on STM32MP25,
+including SCK, FS, SD_A and SD_B lines for external audio use.
+---
+ arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi b/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
+index 33f1ce9734219..63b65ea783bcc 100644
+--- a/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
+@@ -531,6 +531,27 @@ pins {
+ 		};
+ 	};
+ 
++	sai4_pins_a: sai4-0 {
++		pins {
++			pinmux = <STM32_PINMUX('D', 2, AF5)>, /* SAI4_SCK_A */
++				 <STM32_PINMUX('B', 5, AF4)>, /* SAI4_SD_B */
++				 <STM32_PINMUX('D', 1, AF5)>, /* SAI4_SD_A */
++				 <STM32_PINMUX('D', 0, AF5)>; /* SAI4_FS_A */
++			slew-rate = <0>;
++			drive-push-pull;
++			bias-disable;
++		};
++	};
++
++	sai4_sleep_pins_a: sai4-sleep-0 {
++		pins {
++			pinmux = <STM32_PINMUX('D', 2, ANALOG)>, /* SAI4_SCK_A */
++				 <STM32_PINMUX('B', 5, ANALOG)>, /* SAI4_SD_B */
++				 <STM32_PINMUX('D', 1, ANALOG)>, /* SAI4_SD_A */
++				 <STM32_PINMUX('D', 0, ANALOG)>; /* SAI4_FS_A */
++		};
++	};
++
+ 	sdmmc1_b4_pins_a: sdmmc1-b4-0 {
+ 		pins1 {
+ 			pinmux = <STM32_PINMUX('E', 4, AF10)>, /* SDMMC1_D0 */
+-- 
+2.34.1
+

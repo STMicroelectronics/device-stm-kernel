@@ -1,0 +1,48 @@
+From 5f493acee49988204270b139b421cd21bf15e477 Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Wed, 7 Oct 2026 17:13:45 +0200
+Subject: [PATCH 22/28] ASoC: wm8960: add Seeed Studio-specific clock
+ workaround
+
+The audio framework currently passes clk_id = 0 to wm8960_set_dai_sysclk(),
+while the Seeed Studio ReSpeaker 2-Mics Pi HAT requires PLL-based sysclk
+configuration.
+
+Force PLL clock selection and set the input clock frequency to 24 MHz to
+ensure correct codec clocking.
+---
+ sound/soc/codecs/wm8960.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/soc/codecs/wm8960.c b/sound/soc/codecs/wm8960.c
+index 7689fe3cc86d6..8fca3cc301d07 100644
+--- a/sound/soc/codecs/wm8960.c
++++ b/sound/soc/codecs/wm8960.c
+@@ -1310,6 +1310,7 @@ static int wm8960_set_dai_sysclk(struct snd_soc_dai *dai, int clk_id,
+ {
+ 	struct snd_soc_component *component = dai->component;
+ 	struct wm8960_priv *wm8960 = snd_soc_component_get_drvdata(component);
++	clk_id = WM8960_SYSCLK_PLL;
+ 
+ 	switch (clk_id) {
+ 	case WM8960_SYSCLK_MCLK:
+@@ -1326,6 +1327,7 @@ static int wm8960_set_dai_sysclk(struct snd_soc_dai *dai, int clk_id,
+ 		return -EINVAL;
+ 	}
+ 
++	wm8960->freq_in = 24000000;
+ 	wm8960->sysclk = freq;
+ 	wm8960->clk_id = clk_id;
+ 
+@@ -1436,6 +1438,8 @@ static int wm8960_i2c_probe(struct i2c_client *i2c)
+ 	if (wm8960 == NULL)
+ 		return -ENOMEM;
+ 
++	wm8960->clk_id = WM8960_SYSCLK_PLL;
++
+ 	wm8960->mclk = devm_clk_get(&i2c->dev, "mclk");
+ 	if (IS_ERR(wm8960->mclk)) {
+ 		if (PTR_ERR(wm8960->mclk) == -EPROBE_DEFER)
+-- 
+2.34.1
+

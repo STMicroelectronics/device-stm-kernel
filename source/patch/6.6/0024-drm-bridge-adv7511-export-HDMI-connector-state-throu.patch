@@ -1,0 +1,107 @@
+From 49b03c76c3242223d1db1a70b1a873d38c5d7ae6 Mon Sep 17 00:00:00 2001
+From: Jean-Christophe TROTIN <jean-christophe.trotin@st.com>
+Date: Thu, 15 Oct 2026 13:57:14 +0200
+Subject: [PATCH 24/28] drm/bridge: adv7511: export HDMI connector state
+ through extcon
+
+Add extcon support to the ADV7511 bridge driver and register an
+EXTCON_DISP_HDMI connector.
+
+Update the extcon state when the HDMI connector status changes, both from
+hotplug handling and from the connector detect path, so external consumers can
+observe the current HDMI connection state.
+---
+ drivers/gpu/drm/bridge/adv7511/Kconfig       |  1 +
+ drivers/gpu/drm/bridge/adv7511/adv7511.h     |  1 +
+ drivers/gpu/drm/bridge/adv7511/adv7511_drv.c | 23 ++++++++++++++++++++
+ 3 files changed, 25 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/adv7511/Kconfig b/drivers/gpu/drm/bridge/adv7511/Kconfig
+index f46a5e26b5dd6..a64cd4e500c37 100644
+--- a/drivers/gpu/drm/bridge/adv7511/Kconfig
++++ b/drivers/gpu/drm/bridge/adv7511/Kconfig
+@@ -5,6 +5,7 @@ config DRM_I2C_ADV7511
+ 	select DRM_KMS_HELPER
+ 	select REGMAP_I2C
+ 	select DRM_MIPI_DSI
++	select EXTCON
+ 	help
+ 	  Support for the Analog Devices ADV7511(W)/13/33/35 HDMI encoders.
+ 
+diff --git a/drivers/gpu/drm/bridge/adv7511/adv7511.h b/drivers/gpu/drm/bridge/adv7511/adv7511.h
+index 2d0d2ca510436..ec1002d6a4c7c 100644
+--- a/drivers/gpu/drm/bridge/adv7511/adv7511.h
++++ b/drivers/gpu/drm/bridge/adv7511/adv7511.h
+@@ -343,6 +343,7 @@ struct adv7511 {
+ 	struct regmap *regmap_cec;
+ 	unsigned int reg_cec_offset;
+ 	enum drm_connector_status status;
++	struct extcon_dev *extcon;
+ 	bool powered;
+ 
+ 	struct drm_display_mode curr_mode;
+diff --git a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
+index 0ccce37e27796..2d7cd79ca60fb 100644
+--- a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
++++ b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/clk.h>
+ #include <linux/device.h>
++#include <linux/extcon-provider.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+@@ -406,6 +407,18 @@ static void adv7511_power_off(struct adv7511 *adv7511)
+  * Interrupt and hotplug detection
+  */
+ 
++static const unsigned int adv7511_extcon_cables[] = {
++	EXTCON_DISP_HDMI,
++	EXTCON_NONE,
++};
++
++static void adv7511_update_extcon(struct adv7511 *adv7511,
++				  enum drm_connector_status status)
++{
++	extcon_set_state_sync(adv7511->extcon, EXTCON_DISP_HDMI,
++			      status == connector_status_connected);
++}
++
+ static bool adv7511_hpd(struct adv7511 *adv7511)
+ {
+ 	unsigned int irq0;
+@@ -439,6 +452,8 @@ static void adv7511_hpd_work(struct work_struct *work)
+ 	else
+ 		status = connector_status_disconnected;
+ 
++	adv7511_update_extcon(adv7511, status);
++
+ 	/*
+ 	 * The bridge resets its registers on unplug. So when we get a plug
+ 	 * event and we're already supposed to be powered, cycle the bridge to
+@@ -691,6 +706,7 @@ adv7511_detect(struct adv7511 *adv7511, struct drm_connector *connector)
+ 	}
+ 
+ 	adv7511->status = status;
++	adv7511_update_extcon(adv7511, status);
+ 	return status;
+ }
+ 
+@@ -1221,6 +1237,13 @@ static int adv7511_probe(struct i2c_client *i2c)
+ 	adv7511->powered = false;
+ 	adv7511->status = connector_status_disconnected;
+ 
++	adv7511->extcon = devm_extcon_dev_allocate(dev, adv7511_extcon_cables);
++	if (IS_ERR(adv7511->extcon))
++		return PTR_ERR(adv7511->extcon);
++	ret = devm_extcon_dev_register(dev, adv7511->extcon);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register extcon\n");
++
+ 	if (dev->of_node)
+ 		adv7511->type = (enum adv7511_type)of_device_get_match_data(dev);
+ 	else
+-- 
+2.34.1
+

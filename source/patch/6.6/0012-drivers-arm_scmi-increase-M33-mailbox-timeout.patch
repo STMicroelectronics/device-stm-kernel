@@ -1,7 +1,7 @@
-From 12dbd64e156adbd1506bb2f86e1b13ad85dc73cc Mon Sep 17 00:00:00 2001
+From b1653f995b50b84eed5c6d62f85d07774a543982 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:55:35 +0100
-Subject: [PATCH 12/20] drivers: arm_scmi: increase M33 mailbox timeout
+Subject: [PATCH 12/28] drivers: arm_scmi: increase M33 mailbox timeout
 
 ---
  drivers/firmware/arm_scmi/mailbox.c | 2 +-

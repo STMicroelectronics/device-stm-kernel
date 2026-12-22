@@ -1,0 +1,25 @@
+package {
+    default_applicable_licenses: ["device_stm_stm32mp2_kernel_root_license"],
+}
+
+license {
+    name: "device_stm_stm32mp2_kernel_root_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+    ],
+    license_text: [
+        "LICENSES/Apache-2.0",
+    ],
+}
+
+license {
+    name: "device_stm_stm32mp2_kernel_prebuilt_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-GPL-2.0",
+    ],
+    license_text: [
+        "LICENSES/GPL-2.0",
+    ],
+}

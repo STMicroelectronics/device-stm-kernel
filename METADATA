@@ -1,0 +1,8 @@
+name: "stm32mp2-kernel"
+description: "STM32MP2 Linux kernel module: kernel sources/patches, build scripts and prebuilt kernel, device trees and modules."
+third_party {
+  homepage: "https://www.st.com/"
+  version: "v6.2.1"
+  last_upgrade_date { year: 2026 month: 11 day: 5 }
+  license_type: RESTRICTED
+}

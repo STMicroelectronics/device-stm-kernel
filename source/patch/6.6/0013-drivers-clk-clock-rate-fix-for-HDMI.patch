@@ -1,7 +1,7 @@
-From f84bfedd0884427540ac9f934ce5b45afcc8ffa3 Mon Sep 17 00:00:00 2001
+From bd52ba9a7a00cd7888b0ae35e5deb2a242e3e1e1 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:56:48 +0100
-Subject: [PATCH 13/20] drivers: clk: clock rate fix for HDMI
+Subject: [PATCH 13/28] drivers: clk: clock rate fix for HDMI
 
 ---
  drivers/clk/clk-scmi.c | 2 ++

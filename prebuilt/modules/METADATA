@@ -1,0 +1,8 @@
+name: "stm32mp2-kernel-prebuilt-modules"
+description: "Prebuilt Linux kernel modules and generated modules metadata files."
+third_party {
+  homepage: "https://www.kernel.org/"
+  version: "v6.6.129"
+  last_upgrade_date { year: 2026 month: 11 day: 16 }
+  license_type: RESTRICTED
+}

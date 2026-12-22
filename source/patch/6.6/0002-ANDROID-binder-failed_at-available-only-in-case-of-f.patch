@@ -1,7 +1,7 @@
-From 3338bf14ee0b91f3e35c2b2f3be7b80246cf3c2c Mon Sep 17 00:00:00 2001
+From 38bb12a019bcc5d9ac56dc748c27106551dce655 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:39:13 +0100
-Subject: [PATCH 02/20] ANDROID: binder: failed_at available only in case of
+Subject: [PATCH 02/28] ANDROID: binder: failed_at available only in case of
  failure
 
 Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>

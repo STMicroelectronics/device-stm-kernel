@@ -1,7 +1,7 @@
-From 27335a0508046208619c90a6ed7a686849af7231 Mon Sep 17 00:00:00 2001
+From f833a2b5321fc133cf959772c275a97e130208af Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:53:19 +0100
-Subject: [PATCH 10/20] fixup! serial: SERIAL_STM32_CONSOLE is not a module
+Subject: [PATCH 10/28] fixup! serial: SERIAL_STM32_CONSOLE is not a module
 
 Set SERIAL_STM32_CONSOLE as an option (bool) of the SERIAL_STM32 module.
 

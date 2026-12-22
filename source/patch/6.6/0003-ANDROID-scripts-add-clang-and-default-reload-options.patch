@@ -1,7 +1,7 @@
-From 9979bf98af647a09e015f96699c794eccef7c64e Mon Sep 17 00:00:00 2001
+From a636bdb0873a07a574896e64e831d21ab8855d04 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:39:45 +0100
-Subject: [PATCH 03/20] ANDROID: scripts: add clang and default reload options
+Subject: [PATCH 03/28] ANDROID: scripts: add clang and default reload options
  to merge configs script
 
 1- add -C <triple> option to use clang toolchain

@@ -65,6 +65,7 @@ kernel/drivers/misc/stm32_omm.ko:
 kernel/drivers/mfd/wm8994.ko:
 kernel/drivers/mfd/stm32-lptimer.ko:
 kernel/drivers/mfd/stm32-timers.ko:
+kernel/drivers/nfc/st21nfc/st21nfc.ko:
 kernel/drivers/dma-buf/heaps/system_heap.ko:
 kernel/drivers/spi/spidev.ko:
 kernel/drivers/spi/spi-stm32.ko:
@@ -235,6 +236,7 @@ kernel/sound/soc/codecs/snd-soc-dmic.ko:
 kernel/sound/soc/codecs/snd-soc-hdmi-codec.ko:
 kernel/sound/soc/codecs/snd-soc-spdif-rx.ko:
 kernel/sound/soc/codecs/snd-soc-spdif-tx.ko:
+kernel/sound/soc/codecs/snd-soc-wm8960.ko:
 kernel/sound/soc/codecs/snd-soc-wm8994.ko: kernel/sound/soc/codecs/snd-soc-wm-hubs.ko
 kernel/sound/soc/codecs/snd-soc-wm-hubs.ko:
 kernel/sound/soc/generic/snd-soc-simple-card-utils.ko:

@@ -1,0 +1,36 @@
+From b85b58feeea8a9ee836c717ecba79c9200ed2f57 Mon Sep 17 00:00:00 2001
+From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+Date: Fri, 30 Oct 2026 16:59:01 +0100
+Subject: [PATCH 27/28] arm64: configs : disable CONFIG_KASAN in GKI
+
+KASAN without hardware support (MTE) is impacting the performances, disable it by default
+
+Signed-off-by: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
+---
+ arch/arm64/configs/gki_defconfig | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
+index 23e9bab602251..f9c6fb9c5e0c2 100644
+--- a/arch/arm64/configs/gki_defconfig
++++ b/arch/arm64/configs/gki_defconfig
+@@ -64,6 +64,7 @@ CONFIG_CP15_BARRIER_EMULATION=y
+ CONFIG_SETEND_EMULATION=y
+ CONFIG_ARM64_PMEM=y
+ # CONFIG_ARM64_BTI_KERNEL is not set
++# CONFIG_ARM64_MTE is not set
+ CONFIG_RANDOMIZE_BASE=y
+ # CONFIG_RANDOMIZE_MODULE_REGION_FULL is not set
+ CONFIG_UNWIND_PATCH_PAC_INTO_SCS=y
+@@ -771,8 +772,6 @@ CONFIG_UBSAN_TRAP=y
+ CONFIG_PAGE_OWNER=y
+ CONFIG_PAGE_PINNER=y
+ CONFIG_DEBUG_MEMORY_INIT=y
+-CONFIG_KASAN=y
+-CONFIG_KASAN_HW_TAGS=y
+ CONFIG_KFENCE=y
+ CONFIG_KFENCE_SAMPLE_INTERVAL=500
+ CONFIG_KFENCE_NUM_OBJECTS=63
+-- 
+2.34.1
+

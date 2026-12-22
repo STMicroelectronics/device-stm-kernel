@@ -1,0 +1,8 @@
+name: "stm32mp2-kernel-prebuilt"
+description: "STM32MP2 Linux kernel prebuilt artifacts: kernel image, DT blobs, and loadable kernel modules."
+third_party {
+  homepage: "https://www.st.com/"
+  version: "v6.6.129"
+  last_upgrade_date { year: 2026 month: 11 day: 13 }
+  license_type: RESTRICTED
+}

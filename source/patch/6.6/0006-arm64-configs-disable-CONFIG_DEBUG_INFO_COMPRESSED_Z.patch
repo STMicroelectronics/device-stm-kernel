@@ -1,7 +1,7 @@
-From fcf98698e80cf81a086cff506d5f92864fddd855 Mon Sep 17 00:00:00 2001
+From a3f2a84af0d2833d6d7221618bf524f65c3db441 Mon Sep 17 00:00:00 2001
 From: Nicolas LOUBOUTIN <nicolas.louboutin@st.com>
 Date: Tue, 20 Jan 2026 08:48:06 +0100
-Subject: [PATCH 06/20] arm64: configs: disable
+Subject: [PATCH 06/28] arm64: configs: disable
  CONFIG_DEBUG_INFO_COMPRESSED_ZSTD
 
 Compressed mechanism not working up to now
